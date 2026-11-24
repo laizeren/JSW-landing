@@ -6,3 +6,6 @@ dist/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Local video masters; the site serves the compressed files in public/videos/.
+/assets/video-source/*.mov
