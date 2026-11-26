@@ -1,0 +1,1120 @@
+{
+  "header": {
+    "height": 78,
+    "background": "header-background.webp",
+    "layers": [
+      {
+        "name": "logo",
+        "label": "JSW Advisory",
+        "tag": "a",
+        "action": "#top",
+        "file": "1-logo.svg",
+        "box": [
+          29,
+          15,
+          66,
+          47
+        ]
+      },
+      {
+        "name": "nav-0",
+        "label": "About Us",
+        "tag": "a",
+        "action": "#about",
+        "file": "1-nav-0.svg",
+        "box": [
+          273,
+          31,
+          71,
+          14
+        ]
+      },
+      {
+        "name": "nav-1",
+        "label": "Recognition",
+        "tag": "a",
+        "action": "#recognition",
+        "file": "1-nav-1.svg",
+        "box": [
+          446,
+          31,
+          90,
+          17
+        ]
+      },
+      {
+        "name": "nav-2",
+        "label": "Our Team",
+        "tag": "a",
+        "action": "#founders",
+        "file": "1-nav-2.svg",
+        "box": [
+          641,
+          32,
+          74,
+          13
+        ]
+      },
+      {
+        "name": "nav-3",
+        "label": "Our Gallery",
+        "tag": "a",
+        "action": "#events-gallery",
+        "file": "1-nav-3.svg",
+        "box": [
+          819,
+          31,
+          85,
+          17
+        ]
+      },
+      {
+        "name": "nav-4",
+        "label": "Let’s Talk",
+        "tag": "a",
+        "action": "#contact",
+        "file": "1-nav-4.svg",
+        "box": [
+          1005,
+          31,
+          68,
+          14
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "height": 642,
+    "background": "hero-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "Enterprise Capital Stewardship",
+        "tag": "p",
+        "action": null,
+        "file": "1-kicker.svg",
+        "box": [
+          78,
+          112,
+          249,
+          8
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "A stronger financial future, built together.",
+        "tag": "h1",
+        "action": null,
+        "file": "1-heading.svg",
+        "box": [
+          73,
+          148,
+          436,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Financial & business growth support for entrepreneurs, families and SMEs — shaped around your goals, cash flow and next chapter.",
+        "tag": "p",
+        "action": null,
+        "file": "1-intro.svg",
+        "box": [
+          75,
+          257,
+          426,
+          47
+        ]
+      },
+      {
+        "name": "approach",
+        "label": "Explore our approach",
+        "tag": "a",
+        "action": "#recognition",
+        "file": "1-approach.svg",
+        "box": [
+          76,
+          333,
+          141,
+          42
+        ]
+      },
+      {
+        "name": "grow",
+        "label": "Grow with JSW",
+        "tag": "a",
+        "action": "#contact",
+        "file": "1-grow.svg",
+        "box": [
+          233,
+          333,
+          142,
+          42
+        ]
+      },
+      {
+        "name": "motto",
+        "label": "We Connect · Solve · Grow Together",
+        "tag": "p",
+        "action": null,
+        "file": "1-motto.svg",
+        "box": [
+          76,
+          441,
+          243,
+          10
+        ]
+      },
+      {
+        "name": "facebook",
+        "label": "JSW Advisory on Facebook",
+        "tag": "a",
+        "action": "https://www.facebook.com/profile.php?id=61585428136555",
+        "file": "1-facebook.svg",
+        "box": [
+          75,
+          573,
+          42,
+          42
+        ]
+      },
+      {
+        "name": "instagram",
+        "label": "Instagram",
+        "tag": "a",
+        "action": "https://www.instagram.com/jsw.advisory/",
+        "file": "1-instagram.svg",
+        "box": [
+          133,
+          573,
+          42,
+          42
+        ]
+      }
+    ]
+  },
+  "2": {
+    "height": 720,
+    "background": "2-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "Who We Are",
+        "tag": "p",
+        "action": null,
+        "file": "2-kicker.svg",
+        "box": [
+          75,
+          53,
+          142,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "More than solutions. A partner in growth.",
+        "tag": "h2",
+        "action": null,
+        "file": "2-heading.svg",
+        "box": [
+          72,
+          96,
+          438,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Progress looks different for every person and every business. We start by listening, then bring the right people and practical financial perspectives around the table. JSW Advisory works with business owners, families and aspiring professionals to make complex decisions feel clearer and the next step more achievable.",
+        "tag": "p",
+        "action": null,
+        "file": "2-intro.svg",
+        "box": [
+          76,
+          209,
+          1126,
+          48
+        ]
+      },
+      {
+        "name": "understand",
+        "label": "01 Understand. Learn what matters to you and where you want to go.",
+        "tag": "article",
+        "action": null,
+        "file": "2-understand.svg",
+        "box": [
+          184,
+          399,
+          295,
+          55
+        ]
+      },
+      {
+        "name": "analyse",
+        "label": "02 Analyse. Review your current position, needs and opportunities.",
+        "tag": "article",
+        "action": null,
+        "file": "2-analyse.svg",
+        "box": [
+          760,
+          399,
+          285,
+          55
+        ]
+      },
+      {
+        "name": "strategise",
+        "label": "03 Strategise. Explore suitable options and create a clear way forward.",
+        "tag": "article",
+        "action": null,
+        "file": "2-strategise.svg",
+        "box": [
+          184,
+          590,
+          278,
+          55
+        ]
+      },
+      {
+        "name": "grow",
+        "label": "04 Grow. Stay connected as your priorities and circumstances evolve.",
+        "tag": "article",
+        "action": null,
+        "file": "2-grow.svg",
+        "box": [
+          760,
+          591,
+          312,
+          52
+        ]
+      }
+    ]
+  },
+  "3": {
+    "height": 720,
+    "background": "3-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "What We Do",
+        "tag": "p",
+        "action": null,
+        "file": "3-kicker.svg",
+        "box": [
+          78,
+          53,
+          142,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Empowering businesses. Unlocking opportunities.",
+        "tag": "h2",
+        "action": null,
+        "file": "3-heading.svg",
+        "box": [
+          78,
+          96,
+          520,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Practical financial and business solutions designed to help individuals and businesses move forward with confidence.",
+        "tag": "p",
+        "action": null,
+        "file": "3-intro.svg",
+        "box": [
+          77,
+          209,
+          901,
+          16
+        ]
+      },
+      {
+        "name": "cash",
+        "label": "01 Cash Flow Solutions. Helping individuals and businesses identify suitable financial solutions to better manage cash flow and improve financial efficiency.",
+        "tag": "article",
+        "action": null,
+        "file": "3-cash.svg",
+        "box": [
+          78,
+          341,
+          884,
+          47
+        ]
+      },
+      {
+        "name": "debt",
+        "label": "02 Debt Resolution. Helping clients understand their financial position and explore suitable solutions for managing and resolving debt challenges.",
+        "tag": "article",
+        "action": null,
+        "file": "3-debt.svg",
+        "box": [
+          78,
+          460,
+          855,
+          48
+        ]
+      },
+      {
+        "name": "expansion",
+        "label": "03 Business Expansion. Solutions helping businesses improve conversion opportunities, strengthen sales performance, and unlock new growth opportunities through strategic solutions and resource integration.",
+        "tag": "article",
+        "action": null,
+        "file": "3-expansion.svg",
+        "box": [
+          78,
+          583,
+          1082,
+          48
+        ]
+      },
+      {
+        "name": "note",
+        "label": "Every recommendation is subject to individual circumstances, product terms, eligibility and applicable requirements.",
+        "tag": "p",
+        "action": null,
+        "file": "3-note.svg",
+        "box": [
+          209,
+          690,
+          453,
+          10
+        ]
+      }
+    ]
+  },
+  "4": {
+    "height": 720,
+    "background": "4-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "Milestones & Recognition",
+        "tag": "p",
+        "action": null,
+        "file": "4-kicker.svg",
+        "box": [
+          75,
+          53,
+          214,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Celebrating achievements. Recognising excellence.",
+        "tag": "h2",
+        "action": null,
+        "file": "4-heading.svg",
+        "box": [
+          74,
+          96,
+          562,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Our vision is to build a sustainable and mutually beneficial business ecosystem by strengthening proven business models, empowering SMEs through financial & business solutions and creating new opportunities for growth.",
+        "tag": "p",
+        "action": null,
+        "file": "4-intro.svg",
+        "box": [
+          76,
+          209,
+          1085,
+          32
+        ]
+      },
+      {
+        "name": "card-0",
+        "label": "Malaysia Record. Recognised for the largest life insurance coverage sold to an individual in Malaysia.",
+        "tag": "article",
+        "action": null,
+        "file": "4-card-0.svg",
+        "box": [
+          74,
+          290,
+          254,
+          367
+        ]
+      },
+      {
+        "name": "card-1",
+        "label": "Malaysia Record. A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.",
+        "tag": "article",
+        "action": null,
+        "file": "4-card-1.svg",
+        "box": [
+          523,
+          290,
+          254,
+          389
+        ]
+      },
+      {
+        "name": "card-2",
+        "label": "Cross-Industry Network. Creating sustainable partnerships that help clients, business partners and teams grow together.",
+        "tag": "article",
+        "action": null,
+        "file": "4-card-2.svg",
+        "box": [
+          954,
+          290,
+          253,
+          379
+        ]
+      }
+    ]
+  },
+  "5": {
+    "height": 720,
+    "background": "5-background.webp",
+    "layers": [
+      {
+        "name": "business",
+        "label": "For business owners. Make your next move with clarity. Whether you are strengthening cash flow, protecting a key person or looking for new business connections, start with a conversation about the opportunity in front of you.",
+        "tag": "article",
+        "action": null,
+        "file": "5-business.svg",
+        "box": [
+          76,
+          212,
+          453,
+          203
+        ]
+      },
+      {
+        "name": "business-link",
+        "label": "Explore business support",
+        "tag": "a",
+        "action": "#contact",
+        "file": "5-business-link.svg",
+        "box": [
+          75,
+          467,
+          162,
+          42
+        ]
+      },
+      {
+        "name": "personal",
+        "label": "For individuals & families. Plan for what matters to you. Understand your current cover and financial priorities, then consider options that fit your needs, responsibilities and future plans.",
+        "tag": "article",
+        "action": null,
+        "file": "5-personal.svg",
+        "box": [
+          735,
+          212,
+          458,
+          203
+        ]
+      },
+      {
+        "name": "personal-link",
+        "label": "Explore personal planning",
+        "tag": "a",
+        "action": "#contact",
+        "file": "5-personal-link.svg",
+        "box": [
+          734,
+          467,
+          162,
+          43
+        ]
+      }
+    ]
+  },
+  "6": {
+    "height": 720,
+    "background": "6-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "People Make the Difference",
+        "tag": "p",
+        "action": null,
+        "file": "6-kicker.svg",
+        "box": [
+          78,
+          53,
+          229,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Grow together. Lead together.",
+        "tag": "h2",
+        "action": null,
+        "file": "6-heading.svg",
+        "box": [
+          74,
+          96,
+          317,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "A team committed to learning, sharing experience & helping people move forward.",
+        "tag": "p",
+        "action": null,
+        "file": "6-intro.svg",
+        "box": [
+          76,
+          209,
+          637,
+          16
+        ]
+      },
+      {
+        "name": "person-0",
+        "label": "Joey Lai — Founder of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "6-person-0.svg",
+        "box": [
+          310,
+          257,
+          273,
+          374
+        ]
+      },
+      {
+        "name": "profile-0",
+        "label": "Learn more about Joey Lai",
+        "tag": "button",
+        "action": "Joey Lai",
+        "file": "6-profile-0.svg",
+        "box": [
+          432,
+          629,
+          53,
+          16
+        ]
+      },
+      {
+        "name": "person-1",
+        "label": "Shee Wuen — Co-Founder of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "6-person-1.svg",
+        "box": [
+          696,
+          257,
+          274,
+          374
+        ]
+      },
+      {
+        "name": "profile-1",
+        "label": "Learn more about Shee Wuen",
+        "tag": "button",
+        "action": "Shee Wuen",
+        "file": "6-profile-1.svg",
+        "box": [
+          821,
+          629,
+          53,
+          16
+        ]
+      }
+    ]
+  },
+  "7": {
+    "height": 720,
+    "background": "7-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "People Make the Difference",
+        "tag": "p",
+        "action": null,
+        "file": "7-kicker.svg",
+        "box": [
+          78,
+          53,
+          229,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Inspire People. Empower Leaders.",
+        "tag": "h2",
+        "action": null,
+        "file": "7-heading.svg",
+        "box": [
+          74,
+          96,
+          372,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Great leadership begins with people, inspiring growth, building confidence and empowering others to lead with purpose.",
+        "tag": "p",
+        "action": null,
+        "file": "7-intro.svg",
+        "box": [
+          76,
+          209,
+          933,
+          16
+        ]
+      },
+      {
+        "name": "person-0",
+        "label": "Jason Chia — Leader of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "7-person-0.svg",
+        "box": [
+          51,
+          278,
+          274,
+          374
+        ]
+      },
+      {
+        "name": "profile-0",
+        "label": "Learn more about Jason Chia",
+        "tag": "button",
+        "action": "Jason Chia",
+        "file": "7-profile-0.svg",
+        "box": [
+          174,
+          650,
+          53,
+          16
+        ]
+      },
+      {
+        "name": "person-1",
+        "label": "Dexmond Wong — Leader of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "7-person-1.svg",
+        "box": [
+          353,
+          278,
+          274,
+          374
+        ]
+      },
+      {
+        "name": "profile-1",
+        "label": "Learn more about Dexmond Wong",
+        "tag": "button",
+        "action": "Dexmond Wong",
+        "file": "7-profile-1.svg",
+        "box": [
+          478,
+          650,
+          53,
+          16
+        ]
+      },
+      {
+        "name": "person-2",
+        "label": "Macso Chow — Leader of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "7-person-2.svg",
+        "box": [
+          653,
+          278,
+          273,
+          374
+        ]
+      },
+      {
+        "name": "profile-2",
+        "label": "Learn more about Macso Chow",
+        "tag": "button",
+        "action": "Macso Chow",
+        "file": "7-profile-2.svg",
+        "box": [
+          775,
+          650,
+          53,
+          16
+        ]
+      },
+      {
+        "name": "person-3",
+        "label": "Bionn Yu — Leader of JSW Advisory",
+        "tag": "article",
+        "action": null,
+        "file": "7-person-3.svg",
+        "box": [
+          955,
+          278,
+          273,
+          374
+        ]
+      },
+      {
+        "name": "profile-3",
+        "label": "Learn more about Bionn Yu",
+        "tag": "button",
+        "action": "Bionn Yu",
+        "file": "7-profile-3.svg",
+        "box": [
+          1079,
+          650,
+          53,
+          16
+        ]
+      }
+    ]
+  },
+  "8": {
+    "height": 720,
+    "background": "8-background.webp",
+    "layers": [
+      {
+        "name": "kicker",
+        "label": "Moments That Matter",
+        "tag": "p",
+        "action": null,
+        "file": "8-kicker.svg",
+        "box": [
+          78,
+          53,
+          193,
+          9
+        ]
+      },
+      {
+        "name": "heading",
+        "label": "Celebrating achievements. Sharing our stories.",
+        "tag": "h2",
+        "action": null,
+        "file": "8-heading.svg",
+        "box": [
+          75,
+          96,
+          561,
+          104
+        ]
+      },
+      {
+        "name": "intro",
+        "label": "Discover our testimonials & achievements as we grow together with our clients and partners.",
+        "tag": "p",
+        "action": null,
+        "file": "8-intro.svg",
+        "box": [
+          77,
+          209,
+          715,
+          16
+        ]
+      },
+      {
+        "name": "event",
+        "label": "Event — TBC Photo",
+        "tag": "figure",
+        "action": null,
+        "file": "8-event.svg",
+        "box": [
+          78,
+          286,
+          532,
+          374
+        ]
+      },
+      {
+        "name": "testimonial",
+        "label": "Testimonial — TBC Video",
+        "tag": "figure",
+        "action": null,
+        "file": "8-testimonial.svg",
+        "box": [
+          659,
+          286,
+          533,
+          374
+        ]
+      }
+    ]
+  },
+  "careers": {
+    "height": 303,
+    "background": "careers-background.webp",
+    "layers": [
+      {
+        "name": "career-heading",
+        "label": "Career Opportunities. Build a career with purpose.",
+        "tag": "h2",
+        "action": null,
+        "file": "9-career-heading.svg",
+        "box": [
+          77,
+          53,
+          294,
+          147
+        ]
+      },
+      {
+        "name": "career-copy",
+        "label": "We believe people grow when they have a supportive team, room to learn and meaningful goals to work toward. If you are ambitious and open to developing, let’s talk about the path ahead.",
+        "tag": "p",
+        "action": null,
+        "file": "9-career-copy.svg",
+        "box": [
+          695,
+          109,
+          526,
+          48
+        ]
+      },
+      {
+        "name": "career-button",
+        "label": "Explore a Career",
+        "tag": "button",
+        "action": "career",
+        "file": "9-career-button.svg",
+        "box": [
+          695,
+          177,
+          141,
+          42
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "height": 303,
+    "background": "contact-background.webp",
+    "layers": [
+      {
+        "name": "contact-heading",
+        "label": "Let’s Connect. Your next step starts here.",
+        "tag": "h2",
+        "action": null,
+        "file": "9-contact-heading.svg",
+        "box": [
+          75,
+          53,
+          303,
+          139
+        ]
+      },
+      {
+        "name": "contact-copy",
+        "label": "Tell us what you are working toward. We’ll help you find the right person to speak with.",
+        "tag": "p",
+        "action": null,
+        "file": "9-contact-copy.svg",
+        "box": [
+          695,
+          109,
+          384,
+          32
+        ]
+      },
+      {
+        "name": "contact-link",
+        "label": "Contact Us",
+        "tag": "a",
+        "action": "mailto:business@jswadvisory.co",
+        "file": "9-contact-link.svg",
+        "box": [
+          695,
+          177,
+          141,
+          42
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "height": 113,
+    "background": "partners-background.webp",
+    "layers": [
+      {
+        "name": "partners",
+        "label": "Our partners. TBC Partner Logo",
+        "tag": "p",
+        "action": null,
+        "file": "9-partners.svg",
+        "box": [
+          78,
+          13,
+          607,
+          53
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "height": 207.78,
+    "background": "footer-background.webp",
+    "layers": [
+      {
+        "name": "company",
+        "label": "JSW Advisory Sdn. Bhd. 202601003060 (1665157-K)",
+        "tag": "p",
+        "action": null,
+        "file": "9-company.svg",
+        "box": [
+          77,
+          46,
+          153,
+          24
+        ]
+      },
+      {
+        "name": "email",
+        "label": "business@jswadvisory.co",
+        "tag": "a",
+        "action": "mailto:business@jswadvisory.co",
+        "file": "9-email.svg",
+        "box": [
+          76,
+          83,
+          115,
+          11
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Suite 3, Level 21, Tower A, Plaza 33, No.1, Jalan Kemajuan, Seksyen 13, 46200, Petaling Jaya, Selangor",
+        "tag": "a",
+        "action": "https://www.google.com/maps/search/?api=1&query=Suite%203%2C%20Level%2021%2C%20Tower%20A%2C%20Plaza%2033%2C%20No.1%2C%20Jalan%20Kemajuan%2C%20Seksyen%2013%2C%2046200%2C%20Petaling%20Jaya%2C%20Selangor",
+        "file": "9-address.svg",
+        "box": [
+          74,
+          106,
+          229,
+          18
+        ]
+      },
+      {
+        "name": "legal",
+        "label": "© 2026 JSW Advisory Sdn. Bhd. All Rights Reserved. Privacy Policy | Terms & Conditions | Disclaimer | Cookie Policy",
+        "tag": "p",
+        "action": null,
+        "file": "9-legal.svg",
+        "box": [
+          77,
+          154,
+          191,
+          15
+        ]
+      },
+      {
+        "name": "footer-0",
+        "label": "About Us",
+        "tag": "a",
+        "action": "#about",
+        "file": "9-footer-0.svg",
+        "box": [
+          879,
+          116,
+          49,
+          10
+        ]
+      },
+      {
+        "name": "footer-1",
+        "label": "Recognition",
+        "tag": "a",
+        "action": "#recognition",
+        "file": "9-footer-1.svg",
+        "box": [
+          947,
+          116,
+          62,
+          12
+        ]
+      },
+      {
+        "name": "footer-2",
+        "label": "Our Team",
+        "tag": "a",
+        "action": "#founders",
+        "file": "9-footer-2.svg",
+        "box": [
+          1028,
+          116,
+          51,
+          10
+        ]
+      },
+      {
+        "name": "footer-3",
+        "label": "Our Gallery",
+        "tag": "a",
+        "action": "#events-gallery",
+        "file": "9-footer-3.svg",
+        "box": [
+          1099,
+          116,
+          59,
+          12
+        ]
+      },
+      {
+        "name": "footer-4",
+        "label": "Let’s Talk",
+        "tag": "a",
+        "action": "#contact",
+        "file": "9-footer-4.svg",
+        "box": [
+          1174,
+          116,
+          47,
+          10
+        ]
+      },
+      {
+        "name": "footer-facebook",
+        "label": "JSW Advisory on Facebook",
+        "tag": "a",
+        "action": "https://www.facebook.com/profile.php?id=61585428136555",
+        "file": "9-footer-facebook.svg",
+        "box": [
+          1116,
+          148,
+          28,
+          28
+        ]
+      },
+      {
+        "name": "footer-instagram",
+        "label": "Instagram",
+        "tag": "a",
+        "action": "https://www.instagram.com/jsw.advisory/",
+        "file": "9-footer-instagram.svg",
+        "box": [
+          1155,
+          148,
+          28,
+          28
+        ]
+      },
+      {
+        "name": "footer-whatsapp",
+        "label": "WhatsApp",
+        "tag": "p",
+        "action": null,
+        "file": "9-footer-whatsapp.svg",
+        "box": [
+          1192,
+          148,
+          28,
+          28
+        ]
+      }
+    ]
+  }
+}

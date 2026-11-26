@@ -1,0 +1,81 @@
+---
+interface Props { names: string[] }
+const { names } = Astro.props;
+---
+<div class="leader-controls" role="group" aria-label="Choose a leader">
+  {names.map((name, index) => (
+    <button type="button" aria-label={name} aria-pressed={index === 0}>
+      {name.split(' ').map(word => word[0]).join('')}
+    </button>
+  ))}
+</div>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('.leader-controls')!;
+  const section = controls.parentElement!;
+  const cards = Array.from(section.querySelectorAll<HTMLElement>('article'));
+  const choices = controls.querySelectorAll('button');
+  const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let visible = false;
+  let timer: number;
+  function schedule() {
+    window.clearTimeout(timer);
+    if (visible && mobile.matches && !document.hidden && !reduced.matches && !document.querySelector('dialog[open]')) {
+      timer = window.setTimeout(() => show(1), 10_000);
+    }
+  }
+
+  function show(step: number) {
+    current = (current + step + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      {
+        const element = card;
+        element.toggleAttribute('data-inactive-leader', i !== current);
+        if (i === current && step && !reduced.matches) {
+          element.animate([
+            { opacity: 0, transform: 'translateX(' + Math.sign(step) * 14 + 'px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ], { duration: 300, easing: 'ease-out' });
+        }
+      }
+    });
+    choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    schedule();
+  }
+
+  choices.forEach((button, i) => {
+    button.addEventListener('click', () => show(i - current));
+  });
+  for (const card of cards) {
+    let start: Touch | undefined;
+    card.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    card.addEventListener('touchcancel', () => { start = undefined; });
+    card.addEventListener('touchend', event => {
+      if (!start || !mobile.matches) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (event.cancelable) event.preventDefault();
+      show(dx < 0 ? 1 : -1);
+    }, { passive: false });
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(section);
+  document.addEventListener('visibilitychange', schedule);
+  mobile.addEventListener('change', schedule);
+  reduced.addEventListener('change', schedule);
+  const dialogObserver = new MutationObserver(schedule);
+  document.querySelectorAll('dialog').forEach(dialog =>
+    dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] })
+  );
+  show(0);
+  section.classList.add('leader-carousel');
+</script>

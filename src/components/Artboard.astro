@@ -1,0 +1,88 @@
+---
+import MobileFooter from './MobileFooter.astro';
+import boards from '../data/artboards.json';
+import { layerPhotos, urlFor, photoName } from '../data/section-photos';
+type BoardKey = keyof typeof boards;
+interface Props { board: BoardKey; id?: string; label: string; }
+const { board, id, label } = Astro.props;
+const art = boards[board];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/artboards/';
+const whatsAppPhone = import.meta.env.PUBLIC_SHEE_WUEN_WHATSAPP_NUMBER?.trim();
+const recipient = /^[1-9]\d{6,14}$/.test(whatsAppPhone ?? '') ? whatsAppPhone : '60122516093';
+const supportTopics: Record<string, string> = {
+  'business-link': 'business support',
+  'personal-link': 'personal planning',
+};
+const whatsAppUrl = (message: string) => `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
+const Container = board === 'footer' ? 'footer' : 'section';
+// Photo bounds within the Illustrator layers that also contain captions.
+const photoBounds: Record<string, string> = {
+  '4-card-0.svg': '77.079 291.500 249.066 276.505',
+  '4-card-1.svg': '525.290 291.500 249.065 276.505',
+  '4-card-2.svg': '955.885 291.500 249.066 276.505',
+  '6-person-0.svg': '311.382 258.306 270.361 313.771',
+  '6-person-1.svg': '698.256 258.306 270.361 313.771',
+  '7-person-0.svg': '53.081 279.355 270.361 313.771',
+  '7-person-1.svg': '355.033 279.355 270.361 313.771',
+  '7-person-2.svg': '654.605 279.355 270.362 313.771',
+  '7-person-3.svg': '956.558 279.355 270.361 313.771',
+  '8-event.svg': '79.238 287.237 529.385 313.771',
+  '8-testimonial.svg': '660.963 287.237 529.384 313.771',
+};
+const effects: Partial<Record<BoardKey, string>> = {
+  '3':'bloom', '4':'slide', '5':'tilt', '6':'rise', '7':'glide', '8':'soft', careers:'lift', contact:'lift',
+};
+---
+<Container data-reveal-sequence={board === '2' ? 'about' : undefined} id={id} class={`design-board board-${board}`} aria-label={label}
+  style={`--mobile-gallery-art:url("${import.meta.env.BASE_URL}images/mobile-gallery.png");--mobile-support-art:url("${import.meta.env.BASE_URL}images/mobile-support.jpg");--mobile-recognition-art:url("${import.meta.env.BASE_URL}images/mobile-recognition.png");--mobile-solutions-art:url("${import.meta.env.BASE_URL}images/mobile-solutions.png");--mobile-hero-art:url("${import.meta.env.BASE_URL}images/mobile-hero.jpg");--board-height:${art.height};--board-art:url("${base}${art.background}")`}>
+  {art.layers.map((layer, i) => {
+    const [x,y,w,h] = layer.box;
+    const career = layer.action === 'career';
+    const footerWhatsApp = layer.name === 'footer-whatsapp';
+    const topic = board === '5' && supportTopics[layer.name];
+    let href = layer.action;
+    const heroEnquiry = board === 'hero' && layer.name === 'grow';
+    if (topic || heroEnquiry || footerWhatsApp || (board === 'contact' && layer.name === 'contact-link')) {
+      const services = topic ? `${topic} services` : 'services';
+      href = whatsAppUrl(`Hi, I came across your website and am interested in learning more about your ${services}. Could you please share more information with me? Thank you!`);
+    }
+    if (career) href = whatsAppUrl('Hi Shee Wuen, I found JSW Advisory through your website and I’m interested in joining your team. Could you share more about current opportunities and how to apply? Thank you!');
+    const Tag = (career || footerWhatsApp ? 'a' : layer.tag) as 'a' | 'button' | 'h1' | 'h2' | 'p' | 'figure' | 'article';
+    if (board === '7' && Tag === 'button') return null;
+    const profile = Tag === 'button' && !career;
+    const external = href?.startsWith('https:');
+    const person = layer.action === 'Shee Wuen' ? 'Chow Shee Wuen' : layer.action;
+    const role = board === '7' ? 'Leader' : layer.action === 'Joey Lai' ? 'Founder' : 'Co-Founder';
+    const socialIcon = board === 'hero' && ['facebook','instagram'].includes(layer.name);
+    const preview = photoBounds[layer.file];
+    const [photoX, photoY, photoWidth, photoHeight] = preview?.split(' ').map(Number) ?? [];
+    const photos = layerPhotos(board, layer.name, layer.label);
+    const src = socialIcon ? base + '../social/' + layer.name + '.svg' : base + layer.file;
+    return <>
+      <Tag class:list={['art-layer', 'art-'+layer.name, {'founder-profile-trigger': profile}]}
+      href={Tag === 'a' ? href : undefined} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
+      type={Tag === 'button' ? 'button' : undefined} aria-haspopup={Tag === 'button' ? 'dialog' : undefined}
+      aria-controls={profile ? 'founder-dialog' : undefined}
+      data-founder-name={profile ? person : undefined} data-founder-role={profile ? role : undefined}
+      data-scroll-reveal={effects[board]} aria-label={Tag === 'button' || Tag === 'a' ? layer.label : undefined}
+      style={`--x:${x/1280*100}%;--y:${y/art.height*100}%;--w:${w/1280*100}%;--h:${h/art.height*100}%;--art-width:${w}px;--scroll-delay:${Math.min(i,3)*100}ms;--reveal-side:${i%2?1:-1}`}>
+      {preview ? (
+        <>
+          <img src={src} width={w} height={h} alt="" loading="lazy" />
+          <button type="button" class="art-image-trigger" aria-label={`Enlarge image — ${layer.label}`}
+            style={`left:${(photoX-x)/w*100}%;top:${(photoY-y)/h*100}%;width:${photoWidth/w*100}%;height:${photoHeight/h*100}%`}
+            data-photo-bounds={preview} data-gallery={photos.length > 1 ? JSON.stringify(photos.map(p => ({src:urlFor(p), alt:photoName(p)}))) : undefined} aria-controls="image-viewer" aria-haspopup="dialog">
+            <img style={photos.length ? "object-fit:cover;background:#17171a" : undefined} src={photos.length ? urlFor(photos[0]) : `${src}#svgView(viewBox(${preview.replaceAll(' ', ',')}))`} alt={photos.length && board === '8' ? photoName(photos[0]) : layer.label} loading="lazy" />
+          </button>
+
+        </>
+      ) : (
+        <>
+          <img src={src} width={w} height={h} alt="" loading={board === 'hero' ? 'eager' : 'lazy'} />
+          <span class="art-label">{layer.label}</span>
+        </>
+      )}
+    </Tag></>;
+  })}
+  {board === 'footer' && <MobileFooter whatsapp={whatsAppUrl('Hi, I came across your website and am interested in learning more about your services. Could you please share more information with me? Thank you!')} />}
+</Container>

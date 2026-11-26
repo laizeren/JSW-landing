@@ -1,0 +1,28 @@
+---
+import boards from '../data/artboards.json';
+interface Props { whatsapp: string }
+const layers = boards.footer.layers;
+const [company, email, address, legal] = layers;
+const registration = company.label.indexOf(' 2');
+const [copyright, policies] = legal.label.split('Reserved. ');
+const assetBase = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/artboards/';
+---
+<div class="mobile-footer">
+  <div class="footer-details">
+    <p class="footer-identity">{company.label.slice(0, registration)}</p>
+    <p class="footer-registration">{company.label.slice(registration + 1)}</p>
+    <a href={email.action}><img class="footer-contact-icon" src={assetBase + 'footer-email-icon.svg'} alt="" />{email.label}</a>
+    <a href={address.action} target="_blank" rel="noreferrer"><img class="footer-contact-icon" src={assetBase + 'footer-location-icon.svg'} alt="" />{address.label}</a>
+  </div>
+  <nav aria-label="Footer navigation">
+    {layers.filter(link => /^footer-\d+$/.test(link.name)).map(link => <a href={link.action}>{link.label}</a>)}
+  </nav>
+  <div class="footer-socials">
+    {layers.filter(link => /^footer-[a-z]+$/.test(link.name)).map(link =>
+      <a href={link.action || Astro.props.whatsapp} target="_blank" rel="noreferrer" aria-label={link.label}><img src={assetBase + link.file} alt="" /></a>)}
+  </div>
+  <div class="footer-fine-print">
+    <p>{copyright}Reserved.</p>
+    <p>{policies.split(' | ').map(policy => <span>{policy}</span>)}</p>
+  </div>
+</div>

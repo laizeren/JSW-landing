@@ -1,64 +1,14 @@
 ---
-import carouselManifest from '../data/carousel.json';
-import '../styles/site.css';
+import { partners, photoName, urlFor } from '../data/section-photos';
+import Artboard from '../components/Artboard.astro';
+import ImageViewer from '../components/ImageViewer.astro';
+import boards from '../data/artboards.json';
+import '../styles/artboards.css';
+import '../styles/mobile-design.css';
 
-const carouselImages = carouselManifest.images;
-const assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
-const navigation = [
-  { label: 'About Us', href: '#who-we-are' },
-  { label: 'Solutions', href: '#core-solutions' },
-  { label: 'Our Approach', href: '#why-jsw' },
-  { label: 'Our Founders', href: '#founders' },
-  { label: 'Leadership', href: '#meet-our-team' },
-  { label: 'Achievements', href: '#events-gallery' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const vision = [
-  'Strengthen proven business models',
-  'Empower SMEs with financial and business solutions',
-  'Create new opportunities for business growth',
-  'Build a sustainable and mutually beneficial business ecosystem.',
-];
-
-const whoWeAre = [
-  { icon: 'Ribbon.svg', title: 'Nationwide Team', subhead: 'AIA’s No. 1 Team Nationwide', copy: 'A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.' },
-  { icon: 'Trophy.svg', title: 'Malaysia Record', subhead: 'National Recognition', copy: 'Recognised for the largest life insurance coverage sold to an individual in Malaysia.' },
-  { icon: 'handshake.svg', title: 'Cross-Industry Network', subhead: 'Connecting Businesses For Mutual Growth', copy: 'A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.' },
-  { icon: 'Stonks.svg', title: 'Business Growth', subhead: 'Building Win-Win Models', copy: 'Creating sustainable partnerships that help clients, business partners and teams grow together.' },
-];
-
-const solutions = [
-  { number: '01', title: 'Cash Flow Solutions', image: 'cash-flow-solutions.jpg', copy: 'Helping individuals and businesses identify suitable financial solutions to better manage cash flow and improve financial efficiency.' },
-  { number: '02', title: 'Debt Resolution', image: 'debt-resolution.jpg', copy: 'Helping clients understand their financial position and explore suitable solutions for managing and resolving debt challenges.' },
-  { number: '03', title: 'Business Expansion', image: 'business-expansion.jpg', copy: 'Solutions helping businesses improve conversion opportunities, strengthen sales performance, and unlock new growth opportunities through strategic solutions and resource integration.' },
-];
-
-const coreValues = [
-  { title: 'Professional', copy: 'Experienced, structured solutions.' },
-  { title: 'Resourceful', copy: 'Strong nationwide network.' },
-  { title: 'Result-Oriented', copy: 'Measurable results.' },
-  { title: 'Growth-Focused', copy: 'Sustainable growth.' },
-];
-
-const howWeWork = [
-  { title: 'Understand', copy: 'Identify your needs.' },
-  { title: 'Analyse', copy: 'Assess challenges & opportunities.' },
-  { title: 'Strategise', copy: 'Create tailored solutions.' },
-  { title: 'Grow', copy: 'Support long-term success.' },
-];
-
-const founders = [
-  { role: 'Founder', name: 'Joey Lai', image: 'JoeyLai.png', attribution: 'Founder of JSW ADVISORY' },
-  { role: 'Co-Founder', name: 'Chow Shee Wuen', image: 'chow.png', attribution: 'Co-Founder of JSW ADVISORY' },
-];
-
-const leaders = [
-  { name: 'Jason Chia', shortName: 'Jason', image: 'JASON.png' },
-  { name: 'Dexmond Wong', shortName: 'Dexmond', image: 'DEXMOND.png' },
-  { name: 'Macso Chow', shortName: 'Macso', image: 'MASCO.png' },
-  { name: 'Bionn Yu', shortName: 'Bionn', image: 'BIONN.png' },
-];
+const assetBase = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const [logo, ...links] = boards.header.layers;
+const headerBox = ([x,y,w,h]: number[]) => `--x:${x/12.8}%;--y:${y/78*100}%;--w:${w/12.8}%;--h:${h/78*100}%`;
 ---
 
 <!doctype html>
@@ -71,118 +21,45 @@ const leaders = [
     <title>JSW Advisory — Your Partner in Financial &amp; Business Growth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+    <link rel="icon" href={`${assetBase}favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="JSW Advisory home">
-          <img class="brand-logo" src={`${assetBase}images/jsw-logo.png`} alt="JSW Advisory" />
+      <header class="site-header design-header">
+        <a class="brand" style={headerBox(logo.box)} href="#top" aria-label="JSW Advisory home">
+          <img src={assetBase+'images/artboards/'+logo.file} alt="JSW Advisory" />
         </a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation"><span></span><span></span></button>
         <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
-          {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+          {links.map(link => <a href={link.action} style={headerBox(link.box) + `;--nav-art:url("${assetBase}images/artboards/${link.file}");`}>
+            <img src={assetBase+'images/artboards/'+link.file} alt="" /><span>{link.label}</span>
+          </a>)}
         </nav>
       </header>
-
       <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-visual">
-            <video class="background-video" src={`${assetBase}videos/homepage-updated-loop.mp4`} autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
-            <div class="hero-photo-shade"></div>
-            <img class="hero-art-overlay" src={`${assetBase}images/hero-overlay.png?v=839a96f9d7`} alt="" aria-hidden="true" />
-            <div class="hero-copy">
-              <p class="eyebrow"><span class="eyebrow-mark">✳</span> ENTERPRISE · CAPITAL · STEWARDSHIP</p>
-              <h1 id="hero-title">Enterprise<br />Capital<br /><em>Stewardship</em></h1>
-              <p class="hero-tagline">Your Partner in Financial &amp; Business Growth</p>
-              <p class="hero-intro"><span>We aim to expand and strengthen our proven business</span> <span>model while empowering more aspiring entrepreneurs</span> <span>and SMEs to start, improve, and grow their businesses.</span></p>
-            </div>
-            <div class="hero-socials" aria-label="JSW social links"><span class="social-placeholder" aria-label="Facebook page link to be added"><img src={`${assetBase}file%20Assets/facebook.svg`} alt="" /></span><a href="https://www.instagram.com/jsw.advisory/" target="_blank" rel="noreferrer" aria-label="JSW Advisory on Instagram"><img src={`${assetBase}file%20Assets/insta.svg`} alt="" /></a></div>
-            <div class="hero-photo-note"><span>JSW ADVISORY</span><strong>Good things<br />grow together.</strong></div>
-            <span class="photo-index">01 <i>/</i> 06</span>
-            <span class="hero-corner-mark" aria-hidden="true">✳</span>
-            <a class="hero-scroll" href="#who-we-are"><span></span>SCROLL TO EXPLORE</a>
-          </div>
-          <span class="hero-side-label">STRATEGY &nbsp; · &nbsp; PARTNERSHIP &nbsp; · &nbsp; GROWTH</span>
-        </section>
-
-        <section id="who-we-are" class="who-section section-pad">
-          <img class="who-background-art" src={`${assetBase}images/who-top-part.png`} alt="" aria-hidden="true" />
-          <div class="who-vision"><div class="who-vision-title"><span>WE</span><h2>Connect<br />Solve<br />Grow Together</h2></div><div class="who-vision-copy"><h3>Our Vision Is To:</h3><p>To build a sustainable and mutually beneficial business ecosystem</p><ul>{vision.slice(0, 3).map((item) => <li>{item}</li>)}</ul></div></div>
-          <div class="who-grid">
-            {whoWeAre.map((item) => <article class="who-card"><img class="who-icon" src={`${assetBase}file%20Assets/${item.icon}`} alt="" aria-hidden="true" /><h3>{item.title}</h3><strong>{item.subhead}</strong><p>{item.copy}</p></article>)}
+        <Artboard board="hero" label="JSW Advisory" />
+        <Artboard board="2" id="about" label="Who we are" />
+        <Artboard board="3" id="core-solutions" label="What we do" />
+        <Artboard board="4" id="recognition" label="Milestones and recognition" />
+        <Artboard board="5" id="why-jsw" label="Support for businesses and families" />
+        <Artboard board="6" id="founders" label="Our founders" />
+        <Artboard board="7" id="meet-our-team" label="Our leaders" />
+        <Artboard board="8" id="events-gallery" label="Our gallery" />
+        <Artboard board="careers" id="careers" label="Career opportunities" />
+        <Artboard board="contact" id="contact" label="Let’s connect" />
+        <section id="partners" class="partner-preview" aria-labelledby="partners-heading">
+          <h2 id="partners-heading">Our partners:</h2>
+          <div class="partner-preview-logos" aria-hidden={partners.length ? undefined : "true"}>
+            {partners.length ? partners.map(p => <img src={urlFor(p)} alt={photoName(p)} loading="lazy" />) : Array.from({ length: 6 }, () => <img src={assetBase+'images/artboards/'+logo.file} alt="" />)}
           </div>
         </section>
-
-        <section id="core-solutions" class="solutions-section section-pad">
-          <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-            <clipPath id="solution-mask-1" clipPathUnits="objectBoundingBox"><circle cx=".536" cy=".504" r=".451" /><circle cx=".246" cy=".213" r=".111" /></clipPath>
-            <clipPath id="solution-mask-2" clipPathUnits="objectBoundingBox"><circle cx=".491" cy=".547" r=".435" /><circle cx=".491" cy=".119" r=".107" /></clipPath>
-            <clipPath id="solution-mask-3" clipPathUnits="objectBoundingBox"><circle cx=".504" cy=".49" r=".41" /><circle cx=".766" cy=".226" r=".101" /></clipPath>
-          </defs></svg>
-          <img class="solutions-curve" src={`${assetBase}file%20Assets/BetterCurve.png`} alt="" />
-          <div class="solutions-heading"><h2><span>Solutions</span><em>That Move You Forward</em></h2><p class="solutions-description">Practical financial and business solutions designed to help<br />individuals and businesses move forward with confidence.</p></div>
-          <div class="solution-grid">
-            {solutions.map((solution) => <article class="solution-card"><span class="solution-orbit" aria-hidden="true" style={`background-image: url('${assetBase}images/solutions/circleeffect.png')`}></span><img src={`${assetBase}images/solutions/${solution.image}`} alt={`${solution.number}: ${solution.title}. ${solution.copy}`} loading="lazy" /></article>)}
-          </div>
-        </section>
-
-        <section id="why-jsw" class="why-section section-pad">
-          <img class="why-background-art" src={`${assetBase}images/approach/background-shapes.png`} alt="" aria-hidden="true" />
-          <div class="why-intro"><h2>More Than Solutions<br />A Partner in Growth</h2><p>Professional expertise, meaningful connections<br /> &amp; sustainable growth</p></div>
-          <div class="why-panels"><h3 class="why-panels-title">Built Around Your Goals</h3><div class="why-grid">
-            <div class="why-column"><img class="why-panel-art" src={`${assetBase}images/approach/PAGE4SHAPE1.png`} alt="" /><div class="why-panel-copy"><h3>Our Core Values</h3><ul class="value-list">{coreValues.map((item) => <li><strong>• {item.title}</strong><span>{item.copy}</span></li>)}</ul></div></div>
-            <div class="why-column how-column"><img class="why-panel-art" src={`${assetBase}images/approach/PAGE4SHAPE2.png`} alt="" /><div class="why-panel-copy"><h3>How We Work</h3><ol class="work-list">{howWeWork.map((item, index) => <li><strong>{String(index + 1).padStart(2, '0')}. {item.title}</strong><span>{item.copy}</span></li>)}</ol></div></div>
-          </div></div>
-        </section>
-
-        <div class="people-stage">
-          <div class="section-video-backdrop" aria-hidden="true"><video class="background-video" src={`${assetBase}videos/founders-leadership-updated-loop.mp4`} autoplay loop muted playsinline preload="auto"></video></div>
-        <section id="founders" class="founders-section section-pad">
-          <div class="founders-reference-copy">
-            <h2>People<br />Growth<br />Impact</h2>
-            <h3>Grow Together<br />Lead Together<br />Succeed Together</h3>
-            <p>At JSW, we empower our people to grow beyond traditional roles by developing professional expertise, business acumen, leadership and an entrepreneurial mindset.</p>
-          </div>
-          <div class="founders-reference-art founders-reference-art--joey"><img src={`${assetBase}images/founders/JoeyAllInOne-aligned.svg`} alt="Joey Lai, Founder of JSW Advisory. True Leadership Is Measured by the Growth of Others." /><span class="founder-art-signoff">Founder of JSW ADVISORY</span></div>
-          <div class="founders-reference-art founders-reference-art--chow"><img class="founder-chow-portrait" src={`${assetBase}images/leadership-source/chow.png`} alt="" /><img src={`${assetBase}images/founders/Chowallinone-aligned.svg`} alt="Chow Shee Wuen, Co-Founder of JSW Advisory. True Leadership Is Measured by the Growth of Others." /><span class="founder-art-signoff">Co-Founder of JSW ADVISORY</span></div>
-        </section>
-
-        <section id="meet-our-team" class="leadership-section section-pad">
-          <div class="leader-grid">{leaders.map((leader) => <article class="leader-card"><div class="leader-photo"><img src={`${assetBase}images/leadership-source/${leader.image}`} alt={leader.name} loading="lazy" /></div><div class="leader-profile-panel"><img class="leader-panel-backing" src={`${assetBase}images/leadership-source/Shpae1_page6.png`} alt="" /><img class="leader-panel-front" src={`${assetBase}images/leadership-source/Shpae2_page6.png`} alt="" /><img class="leader-nameplate" src={`${assetBase}images/leadership-source/Shpae3_page6.png`} alt="" /><div class="leader-panel-copy"><p class="profile-role">Leader</p><h3>{leader.name}</h3><div class="leader-description"><h4 class="leader-principle">True Leadership Is Measured<br />by the Growth of Others.</h4><blockquote class="leader-quote">“Great leadership is not just about<br />achieving success, but about creating<br />opportunities for others to grow and<br />succeed.”</blockquote></div><p class="profile-pending">TBC CONTENT</p><span class="leader-signoff">Leader of JSW ADVISORY</span></div></div></article>)}</div>
-        </section>
-
-        </div>
-        <div class="achievements-contact-stage">
-          <div class="section-video-backdrop" aria-hidden="true"><video class="background-video" src={`${assetBase}videos/achievements-contact-updated-loop.mp4`} autoplay loop muted playsinline preload="auto"></video></div>
-        <section id="events-gallery" class="events-section section-pad" aria-labelledby="events-title">
-          <div class="events-intro"><h2 id="events-title">Growing Together <em>•</em> Going Further</h2><p>Every success reflects the trust we build, the relationships we nurture, and the milestones we achieve together.</p><p>Discover our milestones, testimonials &amp; achievements as we grow together with our clients and partners.</p></div>
-          <div class="events-placeholders"><div class="content-placeholder" role="img" aria-label="Testimonial content to be added"><span>TESTIMONIAL<br />Update Later<br />Photo / Video</span></div><div class="content-placeholder" role="img" aria-label="Award content to be added"><span>AWARD<br />Update Later<br />Photo / Video</span></div><div class="content-placeholder" role="img" aria-label="Event photo to be added"><span>EVENT<br />Update Later<br />Photo / Video</span></div></div>
-          {false && <Fragment>
-          <div class="moments-heading"><div><p class="eyebrow eyebrow-dark">JSW ADVISORY</p><h3>Moments from<br /><em>around JSW.</em></h3></div><p>People and moments from the JSW Advisory community.</p></div>
-          <div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="JSW Advisory team photos" data-carousel>
-            <div class="carousel-viewport"><div class="carousel-track">
-              {carouselImages.map((photo, index) => <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${carouselImages.length}`}><img src={`${assetBase}${photo.path}`} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} /><figcaption>{photo.caption}</figcaption></figure>)}
-            </div></div>
-            <div class="carousel-controls"><div class="carousel-dots" role="group" aria-label="Choose a photo">{carouselImages.map((_, index) => <button class="carousel-dot" type="button" aria-label={`Show photo ${index + 1}`} aria-current={index === 0 ? 'true' : 'false'} data-slide-to={index}></button>)}</div><div class="carousel-actions"><span class="carousel-count" aria-live="polite">01 <i>/</i> {String(carouselImages.length).padStart(2, '0')}</span><button class="carousel-toggle" type="button" aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button><button class="carousel-prev" type="button" aria-label="Previous photo">←</button><button class="carousel-next" type="button" aria-label="Next photo">→</button></div></div>
-          </div>
-          </Fragment>}
-        </section>
-
-        <section id="contact" class="connect-section section-pad">
-          <h2 class="contact-title">Your Growth <span>•</span> Our Commitment</h2>
-          <div class="contact-options">
-            <article class="contact-card" style={`--contact-panel: url("${assetBase}images/contact-panel.svg")`}><span class="contact-icon" aria-hidden="true"><img src={`${assetBase}file Assets/suitCase.svg`} alt="" /></span><h3>Your Next Step<br />with JSW Advisory</h3><p>Whether you are seeking financial solutions, business growth opportunities, or strategic partnerships, JSW Advisory is here to help you take the next step.</p><ul><li>Financial Solutions</li><li>Business Growth</li><li>Strategic Partnerships</li></ul><a class="contact-card-cta" href="#contact">Let’s Connect</a></article>
-            <article class="contact-card" style={`--contact-panel: url("${assetBase}images/contact-panel-career.svg")`}><span class="contact-icon" aria-hidden="true"><img src={`${assetBase}file Assets/people.svg`} alt="" /></span><h3>Career Opportunities</h3><p>Grow your professional expertise, build your career, and make meaningful contributions with JSW Advisory.</p><ul><li>Professional Development</li><li>Career Growth</li><li>Meaningful Contributions</li></ul><button id="career-link" class="contact-card-cta career-trigger" type="button" aria-haspopup="dialog" aria-controls="career-dialog">Join Us</button></article>
-          </div>
-          <div class="contact-partners"><div class="partner-heading"><h3>OUR PARTNERS:</h3></div><div class="partner-placeholder" role="img" aria-label="Partner logo update later"><span>Partner Logo<br />Update Later</span></div></div>
-        </section>
-        </div>
       </main>
+      <Artboard board="footer" label="Company information" />
+      <ImageViewer />
 
-      <dialog id="career-dialog" class="career-dialog" aria-labelledby="career-dialog-title"><form method="dialog"><button class="dialog-close" aria-label="Close career opportunities dialog">×</button><p class="eyebrow eyebrow-dark">JOIN THE JSW TEAM</p><h2 id="career-dialog-title">Career Opportunities</h2><label for="career-area">Choose an area of interest</label><select id="career-area" name="career-area"><option value="BD">Business Development (BD)</option><option value="Sales">Sales</option><option value="PA">Personal Assistant (PA)</option><option value="Admin">Administration</option></select><p class="form-note">The application form link will be added here.</p><button class="button button-gold dialog-done" value="close">Done</button></form></dialog>
+      <dialog id="founder-dialog" class="founder-dialog" aria-labelledby="founder-dialog-title"><form method="dialog"><button class="founder-dialog-close" aria-label="Close profile">×</button><p class="founder-dialog-role"></p><h2 id="founder-dialog-title"></h2><p>True leadership is measured by the growth of others.</p><p class="founder-dialog-note">Full profile and portrait to be added.</p></form></dialog>
 
     </div>
 
@@ -201,10 +78,14 @@ const leaders = [
         navigationMenu.classList.remove('is-open');
       }));
 
-      const careerDialog = document.querySelector('#career-dialog');
-      document.querySelectorAll('.career-trigger').forEach((trigger) => trigger.addEventListener('click', () => careerDialog?.showModal()));
-      careerDialog?.addEventListener('click', (event) => {
-        if (event.target === careerDialog) careerDialog.close();
+      const founderDialog = document.querySelector('#founder-dialog');
+      document.querySelectorAll('.founder-profile-trigger').forEach((trigger) => trigger.addEventListener('click', () => {
+        founderDialog.querySelector('#founder-dialog-title').textContent = trigger.dataset.founderName;
+        founderDialog.querySelector('.founder-dialog-role').textContent = `${trigger.dataset.founderRole} of JSW Advisory`;
+        founderDialog.showModal();
+      }));
+      founderDialog?.addEventListener('click', (event) => {
+        if (event.target === founderDialog) founderDialog.close();
       });
 
       const carousel = document.querySelector('[data-carousel]');
@@ -260,41 +141,40 @@ const leaders = [
 
 
 <script>
-  const navigationMenuForScroll = document.querySelector('#main-navigation');
-  const pageSections = document.querySelectorAll('main section[id]');
-  const sectionObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    navigationMenuForScroll?.querySelectorAll('a[href^="#"]').forEach((link) => {
-      if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('#main-navigation a[href^="#"]');
+  function selectSection(hash: string) {
+    navLinks.forEach(link => {
+      if (link.hash === hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-  }), { rootMargin: '-22% 0px -66% 0px' });
-  pageSections.forEach((section) => sectionObserver.observe(section));
+  }
+  let selectedHash = location.hash;
+  selectSection(selectedHash);
+  navLinks.forEach(link => link.addEventListener('click', () => {
+    selectedHash = link.hash;
+    selectSection(selectedHash);
+  }));
+  window.addEventListener('hashchange', () => {
+    selectedHash = location.hash;
+    selectSection(selectedHash);
+  });
+  // Keep the clicked link gold while smooth scrolling passes other sections.
+  const resumeScrollTracking = () => { selectedHash = ''; };
+  window.addEventListener('wheel', resumeScrollTracking, { passive: true });
+  window.addEventListener('touchmove', resumeScrollTracking, { passive: true });
+  window.addEventListener('keydown', event => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) resumeScrollTracking();
+  });
+  const sectionObserver = new IntersectionObserver(entries => {
+    if (selectedHash) return;
+    for (const entry of entries) {
+      if (entry.isIntersecting) selectSection('#' + entry.target.id);
+    }
+  }, { rootMargin: '-22% 0px -66% 0px' });
+  document.querySelectorAll('main section').forEach(section => sectionObserver.observe(section));
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = [];
-  const sectionEntrances = [
-    ['who-we-are', '.who-vision-title, .who-vision-copy, .who-card', 'slide'],
-    ['core-solutions', '.solutions-heading, .solution-card', 'bloom'],
-    ['why-jsw', '.why-intro, .why-panels-title, .why-column', 'tilt'],
-    ['founders', '.founders-heading, .founders-motto, .founder-card', 'rise'],
-    ['meet-our-team', '.leader-card', 'glide'],
-    ['events-gallery', '.events-intro, .content-placeholder', 'soft'],
-    ['contact', '.contact-title, .contact-card, .contact-partners', 'lift'],
-  ];
-  sectionEntrances.forEach(([id, selector, entrance]) => {
-    document.getElementById(id)?.querySelectorAll(selector).forEach((element, index) => {
-      element.dataset.scrollReveal = entrance;
-      element.style.setProperty('--reveal-side', index % 2 ? '1' : '-1');
-      element.style.setProperty('--scroll-delay', `${Math.min(index, 3) * 100}ms`);
-      revealTargets.push(element);
-    });
-  });
-  document.querySelectorAll('.footer-main > *, .footer-bottom').forEach((element, index) => {
-    element.dataset.scrollReveal = '';
-    element.style.setProperty('--scroll-delay', `${index * 80}ms`);
-    revealTargets.push(element);
-  });
+  const revealTargets = document.querySelectorAll('[data-scroll-reveal], [data-reveal-sequence]');
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('motion-ready');

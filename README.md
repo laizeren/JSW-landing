@@ -15,12 +15,24 @@ The repository workflow builds and deploys the `main` branch through GitHub Acti
 
 ## Carousel photos from Google Drive
 
-The carousel serves local copies from `public/images/carousel/`; visitors never fetch images from Drive. `src/data/carousel.json` maps each Drive file to its cached path and stores the current alt text and caption. The GitHub Pages workflow checks the Drive folder once per day (11:17 a.m. Malaysia time) and on each deployment, downloads only changed photos, removes photos deleted from the folder, then builds the site. A Drive upload itself does not trigger an immediate rebuild; use the workflow's **Run workflow** button for an immediate refresh. If the Drive credential is not configured, the existing cached photos still build and deploy.
-
-To enable refreshes, create a Google service account with Drive API access, share the carousel folder with its service-account email as **Viewer**, and add the full service-account JSON as the repository Actions secret `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` (Settings → Secrets and variables → Actions). Keep the key out of the repository. The folder ID is already in `src/data/carousel.json`; override it with the `JSW_DRIVE_CAROUSEL_FOLDER_ID` environment variable only if the source folder changes. Run `node scripts/sync-drive-carousel.mjs` locally with that environment variable set to refresh the checked-out cache.
+The current landing page uses the section folders described below. The older carousel can still be refreshed separately with `node scripts/sync-drive-carousel.mjs`.
 
 ## Before launch
 
 - Confirm the carousel photos and captions are approved for public use.
 - Confirm the English/Chinese brand wording, service descriptions, and contact destination.
 - Set the correct GitHub Pages base/domain and configure Pages to use GitHub Actions.
+
+### Section photos
+
+Share the parent Drive folder with the sync service account as **Viewer**. The parent folder ID is configured in `infra/github-pages/drive.auto.tfvars.json` for both Terraform and the daily/manual sync workflow. For a local refresh, set `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` in the environment and run `node scripts/sync-drive-sections.mjs`. Set the repository Actions secret `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` to the service-account JSON. GitHub Actions refreshes the folders on pushes to main, on manual runs, and daily at 11:17 a.m. Malaysia time. It restores photo files from the most recent Actions cache, downloads missing versions, and builds the site with the refreshed manifest. A cache miss triggers fresh downloads. If the secret is absent, the workflow builds the checked-in photos. A failed Drive request stops publication. Images are served as site assets. Missing slots keep their Illustrator placeholders.
+
+| Drive folder | File naming |
+| --- | --- |
+| Recognition | Start with 01, 02, or 03 for the left, middle, or right card. Use one image per slot. |
+| Founders | JoeyLai.png or joey-lai; chow.png or shee-wuen |
+| Leaders | jason-chia, dexmond-wong, macso-chow, bionn-yu |
+| Gallery/Events and Gallery/Testimonials | Any image filename. Numeric prefixes control browse order. |
+| Partners | One image per logo. Use a descriptive filename, optionally prefixed with a number. |
+
+Supported extensions are JPG, PNG, WebP, and AVIF. The top team photo stays in the site artwork.

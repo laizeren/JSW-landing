@@ -1,0 +1,141 @@
+<dialog id="image-viewer" aria-label="Enlarged image">
+  <form method="dialog">
+    <button aria-label="Close enlarged image" autofocus><img alt="" /></button>
+  </form>
+  <div class="gallery-steps" hidden>
+    <button type="button" data-step="-1" aria-label="Previous photo">‹</button>
+    <button type="button" data-step="1" aria-label="Next photo">›</button>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#image-viewer')!;
+  const enlarged = viewer.querySelector('img')!;
+  const controls = viewer.querySelector<HTMLElement>('.gallery-steps')!;
+  let browse: ((step: number) => void) | undefined;
+  controls.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+    button.addEventListener('click', () => browse?.(Number(button.dataset.step)));
+  });
+  viewer.addEventListener('keydown', event => {
+    if (browse && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      browse(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>('.art-image-trigger').forEach((trigger) => {
+    const image = trigger.querySelector('img')!;
+    let browseGallery: typeof browse;
+    if (trigger.dataset.gallery) {
+      const slides: {src: string; alt: string}[] = JSON.parse(trigger.dataset.gallery);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let timer: number;
+      let visible = false;
+      let request = 0;
+      let transition: Animation | undefined;
+
+      function schedule() {
+        window.clearTimeout(timer);
+        if (visible && !document.hidden && !viewer.open && !reducedMotion.matches) {
+          timer = window.setTimeout(() => advance(1), 5000);
+        }
+      }
+
+      async function advance(step: number) {
+        window.clearTimeout(timer);
+        if (viewer.open && browse !== advance) return;
+        index = (index + step + slides.length) % slides.length;
+        const current = ++request;
+        const slide = slides[index];
+        const next = new Image();
+        next.src = slide.src;
+        try {
+          await next.decode();
+          if (current !== request || (viewer.open && browse !== advance)) return;
+          transition?.cancel();
+          trigger.style.backgroundImage = `url("${image.src}")`;
+          image.src = next.src;
+          image.alt = slide.alt;
+          trigger.setAttribute('aria-label', 'Enlarge image — ' + image.alt);
+          if (viewer.open) {
+            enlarged.src = next.src;
+            enlarged.alt = slide.alt;
+            viewer.style.setProperty('--image-ratio', String(next.naturalWidth / next.naturalHeight));
+          }
+          if (!reducedMotion.matches) {
+            transition = (viewer.open ? enlarged : image).animate([
+              { opacity: 0, translate: `${step * 10}px 0` },
+              { opacity: 1, translate: '0 0' },
+            ], { duration: 300, easing: 'ease-out' });
+          }
+        } catch {
+          // Keep the displayed photo if the next asset cannot load.
+        } finally {
+          if (current === request) schedule();
+        }
+      }
+
+      browseGallery = advance;
+      const previewControls = controls.cloneNode(true) as HTMLElement;
+      previewControls.hidden = false;
+      previewControls.classList.add('gallery-preview-steps');
+      previewControls.style.left = trigger.style.left;
+      previewControls.style.width = trigger.style.width;
+      previewControls.style.top = `${parseFloat(trigger.style.top) + parseFloat(trigger.style.height) / 2}%`;
+      previewControls.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+        button.addEventListener('click', () => advance(Number(button.dataset.step)));
+      });
+      trigger.after(previewControls);
+      trigger.addEventListener('click', () => {
+        ++request;
+        window.clearTimeout(timer);
+        index = slides.findIndex(slide => new URL(slide.src, document.baseURI).href === image.src);
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      }).observe(trigger);
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      viewer.addEventListener('close', schedule);
+    }
+    trigger.addEventListener('click', () => {
+      const bounds = trigger.dataset.photoBounds!.split(' ').map(Number);
+      const [, , width, height] = bounds;
+      enlarged.src = image.src;
+      enlarged.alt = image.alt;
+      enlarged.width = Math.round(width);
+      enlarged.height = Math.round(height);
+      viewer.style.setProperty('--image-ratio', String(image.src.includes('#svgView') || !image.naturalHeight ? width / height : image.naturalWidth / image.naturalHeight));
+      browse = browseGallery;
+      controls.hidden = !browseGallery;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+</script>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 84%); }
+  form { margin: 0; }
+  button { display: block; border: 0; padding: 0; background: transparent; cursor: zoom-out; }
+  img {
+    display: block;
+    object-fit: contain;
+    width: min(92vw, calc(88dvh * var(--image-ratio)));
+    height: min(88dvh, calc(92vw / var(--image-ratio)));
+  }
+</style>
