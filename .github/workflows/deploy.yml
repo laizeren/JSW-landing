@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -20,7 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      DRIVE_SYNC_ENABLED: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON != '' }}
+      ASTRO_BASE_PATH: /
+      ASTRO_SITE_URL: https://jswadvisory.co
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,32 +30,21 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Restore Drive photo cache
-        if: env.DRIVE_SYNC_ENABLED == 'true'
-        id: photos
-        uses: actions/cache/restore@v4
-        with:
-          path: public/images/drive-sections
-          key: jsw-section-photos-v1-restore
-          restore-keys: jsw-section-photos-v1-
-      - name: Sync section photos from Google Drive
-        env:
-          JSW_DRIVE_PARENT_FOLDER_ID: ${{ vars.JSW_DRIVE_PARENT_FOLDER_ID }}
-          GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          if [ -n "$GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON" ]; then
-            node scripts/sync-drive-sections.mjs
-          else
-            echo "::warning::Drive credential missing. Building with cached section photos."
-          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Build site
         run: npm run build
-      - name: Save refreshed Drive photos
-        if: env.DRIVE_SYNC_ENABLED == 'true' && steps.photos.outputs.cache-matched-key != format('jsw-section-photos-v1-{0}', hashFiles('src/data/drive-sections.json'))
-        uses: actions/cache/save@v4
-        with:
-          path: public/images/drive-sections
-          key: jsw-section-photos-v1-${{ hashFiles('src/data/drive-sections.json') }}
+      - name: Prepare custom-domain artifact
+        run: |
+          printf '%s\n' 'jswadvisory.co' > dist/CNAME
+          touch dist/.nojekyll
+          # GitHub Pages serves static files; these are Cloudflare-only runtime files.
+          rm -f dist/_worker.js dist/_routes.json
+          test -s dist/index.html
+          if grep -q '/JSW-landing/' dist/index.html; then
+            echo '::error::Custom-domain build contains repository-prefixed asset paths.'
+            exit 1
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -16,6 +16,7 @@ provider "github" {
 resource "github_repository_pages" "jsw_landing" {
   repository = "JSW-landing"
   build_type = "workflow"
+  cname      = "jswadvisory.co"
 }
 
 output "site_url" {
