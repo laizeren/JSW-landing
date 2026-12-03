@@ -70,7 +70,7 @@
       },
       {
         "name": "nav-4",
-        "label": "Let’s Talk",
+        "label": "Let\u2019s Talk",
         "tag": "a",
         "action": "#contact",
         "file": "1-nav-4.svg",
@@ -115,7 +115,7 @@
       },
       {
         "name": "intro",
-        "label": "Financial & business growth support for entrepreneurs, families and SMEs — shaped around your goals, cash flow and next chapter.",
+        "label": "Financial & business growth support for entrepreneurs, families and SMEs \u2014 shaped around your goals, cash flow and next chapter.",
         "tag": "p",
         "action": null,
         "file": "1-intro.svg",
@@ -154,7 +154,7 @@
       },
       {
         "name": "motto",
-        "label": "We Connect · Solve · Grow Together",
+        "label": "We Connect \u00b7 Solve \u00b7 Grow Together",
         "tag": "p",
         "action": null,
         "file": "1-motto.svg",
@@ -445,7 +445,7 @@
       },
       {
         "name": "card-1",
-        "label": "Malaysia Record. A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.",
+        "label": "Nationwide Team. A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.",
         "tag": "article",
         "action": null,
         "file": "4-card-1.svg",
@@ -574,7 +574,7 @@
       },
       {
         "name": "person-0",
-        "label": "Joey Lai — Founder of JSW Advisory",
+        "label": "Joey Lai \u2014 Founder of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "6-person-0.svg",
@@ -592,15 +592,15 @@
         "action": "Joey Lai",
         "file": "6-profile-0.svg",
         "box": [
-          432,
-          629,
-          53,
-          16
+          414,
+          633,
+          89,
+          24
         ]
       },
       {
         "name": "person-1",
-        "label": "Shee Wuen — Co-Founder of JSW Advisory",
+        "label": "Shee Wuen \u2014 Co-Founder of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "6-person-1.svg",
@@ -618,10 +618,10 @@
         "action": "Shee Wuen",
         "file": "6-profile-1.svg",
         "box": [
-          821,
-          629,
-          53,
-          16
+          803,
+          633,
+          89,
+          24
         ]
       }
     ]
@@ -671,7 +671,7 @@
       },
       {
         "name": "person-0",
-        "label": "Jason Chia — Leader of JSW Advisory",
+        "label": "Jason Chia \u2014 Leader of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "7-person-0.svg",
@@ -697,7 +697,7 @@
       },
       {
         "name": "person-1",
-        "label": "Dexmond Wong — Leader of JSW Advisory",
+        "label": "Dexmond Wong \u2014 Leader of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "7-person-1.svg",
@@ -723,7 +723,7 @@
       },
       {
         "name": "person-2",
-        "label": "Macso Chow — Leader of JSW Advisory",
+        "label": "Macso Chow \u2014 Leader of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "7-person-2.svg",
@@ -749,7 +749,7 @@
       },
       {
         "name": "person-3",
-        "label": "Bionn Yu — Leader of JSW Advisory",
+        "label": "Bionn Yu \u2014 Leader of JSW Advisory",
         "tag": "article",
         "action": null,
         "file": "7-person-3.svg",
@@ -820,7 +820,7 @@
       },
       {
         "name": "event",
-        "label": "Event — TBC Photo",
+        "label": "Event \u2014 TBC Photo",
         "tag": "figure",
         "action": null,
         "file": "8-event.svg",
@@ -833,7 +833,7 @@
       },
       {
         "name": "testimonial",
-        "label": "Testimonial — TBC Video",
+        "label": "Testimonial \u2014 TBC Video",
         "tag": "figure",
         "action": null,
         "file": "8-testimonial.svg",
@@ -848,7 +848,7 @@
   },
   "careers": {
     "height": 303,
-    "background": "careers-background.webp",
+    "background": "contact-background.webp",
     "layers": [
       {
         "name": "career-heading",
@@ -865,7 +865,7 @@
       },
       {
         "name": "career-copy",
-        "label": "We believe people grow when they have a supportive team, room to learn and meaningful goals to work toward. If you are ambitious and open to developing, let’s talk about the path ahead.",
+        "label": "We believe people grow when they have a supportive team, room to learn and meaningful goals to work toward. If you are ambitious and open to developing, let\u2019s talk about the path ahead.",
         "tag": "p",
         "action": null,
         "file": "9-career-copy.svg",
@@ -893,11 +893,11 @@
   },
   "contact": {
     "height": 303,
-    "background": "contact-background.webp",
+    "background": "careers-background.webp",
     "layers": [
       {
         "name": "contact-heading",
-        "label": "Let’s Connect. Your next step starts here.",
+        "label": "Let\u2019s Connect. Your next step starts here.",
         "tag": "h2",
         "action": null,
         "file": "9-contact-heading.svg",
@@ -910,7 +910,7 @@
       },
       {
         "name": "contact-copy",
-        "label": "Tell us what you are working toward. We’ll help you find the right person to speak with.",
+        "label": "Tell us what you are working toward. We\u2019ll help you find the right person to speak with.",
         "tag": "p",
         "action": null,
         "file": "9-contact-copy.svg",
@@ -987,9 +987,9 @@
       },
       {
         "name": "address",
-        "label": "Suite 3, Level 21, Tower A, Plaza 33, No.1, Jalan Kemajuan, Seksyen 13, 46200, Petaling Jaya, Selangor",
+        "label": "Suite 7, Level 21, Tower A, Plaza 33, No.1, Jalan Kemajuan, Seksyen 13, 46200, Petaling Jaya, Selangor",
         "tag": "a",
-        "action": "https://www.google.com/maps/search/?api=1&query=Suite%203%2C%20Level%2021%2C%20Tower%20A%2C%20Plaza%2033%2C%20No.1%2C%20Jalan%20Kemajuan%2C%20Seksyen%2013%2C%2046200%2C%20Petaling%20Jaya%2C%20Selangor",
+        "action": "https://www.google.com/maps/search/?api=1&query=Suite%207%2C%20Level%2021%2C%20Tower%20A%2C%20Plaza%2033%2C%20No.1%2C%20Jalan%20Kemajuan%2C%20Seksyen%2013%2C%2046200%2C%20Petaling%20Jaya%2C%20Selangor",
         "file": "9-address.svg",
         "box": [
           74,
@@ -1000,7 +1000,7 @@
       },
       {
         "name": "legal",
-        "label": "© 2026 JSW Advisory Sdn. Bhd. All Rights Reserved. Privacy Policy | Terms & Conditions | Disclaimer | Cookie Policy",
+        "label": "\u00a9 2026 JSW Advisory Sdn. Bhd. All Rights Reserved. Privacy Policy | Terms & Conditions | Disclaimer | Cookie Policy",
         "tag": "p",
         "action": null,
         "file": "9-legal.svg",
@@ -1065,7 +1065,7 @@
       },
       {
         "name": "footer-4",
-        "label": "Let’s Talk",
+        "label": "Let\u2019s Talk",
         "tag": "a",
         "action": "#contact",
         "file": "9-footer-4.svg",

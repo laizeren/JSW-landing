@@ -47,8 +47,8 @@ const headerBox = ([x,y,w,h]: number[]) => `--x:${x/12.8}%;--y:${y/78*100}%;--w:
         <Artboard board="6" id="founders" label="Our founders" />
         <Artboard board="7" id="meet-our-team" label="Our leaders" />
         <Artboard board="8" id="events-gallery" label="Our gallery" />
-        <Artboard board="careers" id="careers" label="Career opportunities" />
         <Artboard board="contact" id="contact" label="Let’s connect" />
+        <Artboard board="careers" id="careers" label="Career opportunities" />
         <section id="partners" class="partner-preview" aria-labelledby="partners-heading">
           <h2 id="partners-heading">Our partners:</h2>
           <div class="partner-preview-logos" aria-hidden={partners.length ? undefined : "true"}>
@@ -59,7 +59,7 @@ const headerBox = ([x,y,w,h]: number[]) => `--x:${x/12.8}%;--y:${y/78*100}%;--w:
       <Artboard board="footer" label="Company information" />
       <ImageViewer />
 
-      <dialog id="founder-dialog" class="founder-dialog" aria-labelledby="founder-dialog-title"><form method="dialog"><button class="founder-dialog-close" aria-label="Close profile">×</button><p class="founder-dialog-role"></p><h2 id="founder-dialog-title"></h2><p>True leadership is measured by the growth of others.</p><p class="founder-dialog-note">Full profile and portrait to be added.</p></form></dialog>
+      <dialog id="founder-dialog" class="founder-dialog" aria-labelledby="founder-dialog-title"><form method="dialog"><button class="founder-dialog-close" aria-label="Close profile">X</button><h2 id="founder-dialog-title"></h2><p class="founder-dialog-role"></p><p class="founder-dialog-copy">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p></form></dialog>
 
     </div>
 
@@ -174,7 +174,7 @@ const headerBox = ([x,y,w,h]: number[]) => `--x:${x/12.8}%;--y:${y/78*100}%;--w:
   document.querySelectorAll('main section').forEach(section => sectionObserver.observe(section));
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = document.querySelectorAll('[data-scroll-reveal], [data-reveal-sequence]');
+  const revealTargets = document.querySelectorAll('[data-scroll-reveal], [data-reveal-sequence], .design-board');
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('motion-ready');
@@ -224,4 +224,8 @@ const headerBox = ([x,y,w,h]: number[]) => `--x:${x/12.8}%;--y:${y/78*100}%;--w:
     video.addEventListener('canplay', play, { once: true });
     if (video.readyState >= 3) play();
   });
+</script>
+
+<script>
+  import "../scripts/live-media";
 </script>

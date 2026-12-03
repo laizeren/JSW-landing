@@ -1,5 +1,6 @@
 ---
 import MobileFooter from './MobileFooter.astro';
+import MobileLeaders from './MobileLeaders.astro';
 import boards from '../data/artboards.json';
 import { layerPhotos, urlFor, photoName } from '../data/section-photos';
 type BoardKey = keyof typeof boards;
@@ -8,12 +9,13 @@ const { board, id, label } = Astro.props;
 const art = boards[board];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/artboards/';
 const whatsAppPhone = import.meta.env.PUBLIC_SHEE_WUEN_WHATSAPP_NUMBER?.trim();
-const recipient = /^[1-9]\d{6,14}$/.test(whatsAppPhone ?? '') ? whatsAppPhone : '60122516093';
+const recipient = /^[1-9]\d{6,14}$/.test(whatsAppPhone ?? '') ? whatsAppPhone : '60162044274';
 const supportTopics: Record<string, string> = {
   'business-link': 'business support',
   'personal-link': 'personal planning',
 };
 const whatsAppUrl = (message: string) => `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
+const enquiryMessage = 'Hi, I came across your website and am interested in learning more about your services. Could you please share more information with me? Thank you!';
 const Container = board === 'footer' ? 'footer' : 'section';
 // Photo bounds within the Illustrator layers that also contain captions.
 const photoBounds: Record<string, string> = {
@@ -35,6 +37,22 @@ const effects: Partial<Record<BoardKey, string>> = {
 ---
 <Container data-reveal-sequence={board === '2' ? 'about' : undefined} id={id} class={`design-board board-${board}`} aria-label={label}
   style={`--mobile-gallery-art:url("${import.meta.env.BASE_URL}images/mobile-gallery.png");--mobile-support-art:url("${import.meta.env.BASE_URL}images/mobile-support.jpg");--mobile-recognition-art:url("${import.meta.env.BASE_URL}images/mobile-recognition.png");--mobile-solutions-art:url("${import.meta.env.BASE_URL}images/mobile-solutions.png");--mobile-hero-art:url("${import.meta.env.BASE_URL}images/mobile-hero.jpg");--board-height:${art.height};--board-art:url("${base}${art.background}")`}>
+  {board === '4' && <div class="recognition-mobile-content" aria-hidden="true">
+    <p class="recognition-mobile-kicker">Milestones &amp; Recognition</p>
+    <h2>Celebrating<br />achievements.<br /><em>Recognising excellence.</em></h2>
+    <p class="recognition-mobile-intro">Our vision is to build a sustainable and mutually beneficial business ecosystem by strengthening proven business models, empowering SMEs through financial &amp; business solutions and creating new opportunities for growth.</p>
+    <div class="recognition-mobile-caption caption-0"><h3>Malaysia Record</h3><p>Recognised for the largest life insurance coverage sold to an individual in Malaysia.</p></div>
+    <div class="recognition-mobile-caption caption-1"><h3>Nationwide Team</h3><p>A high-performing team with nationwide experience, professional expertise and a commitment to helping clients achieve better financial outcomes.</p></div>
+    <div class="recognition-mobile-caption caption-2"><h3>Cross-Industry Network</h3><p>Creating sustainable partnerships that help clients, business partners and teams grow together.</p></div>
+  </div>}
+  {board === '7' && <MobileLeaders />}
+  {board === '8' && <div class="gallery-mobile-content" aria-hidden="true">
+    <p class="gallery-mobile-kicker">Moments That Matter</p>
+    <h2>Celebrating<br />achievements.<br /><em>Sharing our stories.</em></h2>
+    <p class="gallery-mobile-intro">Discover our testimonials &amp; achievements as we grow together with our clients and partners.</p>
+    <div class="gallery-mobile-caption gallery-mobile-event">Event</div>
+    <div class="gallery-mobile-caption gallery-mobile-testimonial">Testimonial</div>
+  </div>}
   {art.layers.map((layer, i) => {
     const [x,y,w,h] = layer.box;
     const career = layer.action === 'career';
@@ -43,10 +61,9 @@ const effects: Partial<Record<BoardKey, string>> = {
     let href = layer.action;
     const heroEnquiry = board === 'hero' && layer.name === 'grow';
     if (topic || heroEnquiry || footerWhatsApp || (board === 'contact' && layer.name === 'contact-link')) {
-      const services = topic ? `${topic} services` : 'services';
-      href = whatsAppUrl(`Hi, I came across your website and am interested in learning more about your ${services}. Could you please share more information with me? Thank you!`);
+      href = whatsAppUrl(enquiryMessage);
     }
-    if (career) href = whatsAppUrl('Hi Shee Wuen, I found JSW Advisory through your website and I’m interested in joining your team. Could you share more about current opportunities and how to apply? Thank you!');
+    if (career) href = whatsAppUrl(enquiryMessage);
     const Tag = (career || footerWhatsApp ? 'a' : layer.tag) as 'a' | 'button' | 'h1' | 'h2' | 'p' | 'figure' | 'article';
     if (board === '7' && Tag === 'button') return null;
     const profile = Tag === 'button' && !career;
@@ -71,18 +88,24 @@ const effects: Partial<Record<BoardKey, string>> = {
           <img src={src} width={w} height={h} alt="" loading="lazy" />
           <button type="button" class="art-image-trigger" aria-label={`Enlarge image — ${layer.label}`}
             style={`left:${(photoX-x)/w*100}%;top:${(photoY-y)/h*100}%;width:${photoWidth/w*100}%;height:${photoHeight/h*100}%`}
-            data-photo-bounds={preview} data-gallery={photos.length > 1 ? JSON.stringify(photos.map(p => ({src:urlFor(p), alt:photoName(p)}))) : undefined} aria-controls="image-viewer" aria-haspopup="dialog">
+            data-live-section={board === '8' ? (layer.name === 'event' ? 'events' : 'testimonials') : board === '6' ? 'founders' : board === '7' ? 'leaders' : board === '4' ? 'recognition' : undefined}
+            data-live-person={['6','7'].includes(board) ? layer.label.split(' — ')[0] : undefined}
+            data-live-slot={board === '4' ? `0${Number(layer.name.slice(5)) + 1}` : undefined}
+            data-photo-bounds={preview} data-gallery={photos.length > 1 ? JSON.stringify(photos.map(p => ({src:urlFor(p), alt:photoName(p), href:p.href}))) : undefined} aria-controls="image-viewer" aria-haspopup="dialog">
             <img style={photos.length ? "object-fit:cover;background:#17171a" : undefined} src={photos.length ? urlFor(photos[0]) : `${src}#svgView(viewBox(${preview.replaceAll(' ', ',')}))`} alt={photos.length && board === '8' ? photoName(photos[0]) : layer.label} loading="lazy" />
           </button>
+          {board === '4' && layer.name === 'card-1' && <span class="desktop-recognition-title">Nationwide Team</span>}
 
         </>
       ) : (
         <>
-          <img src={src} width={w} height={h} alt="" loading={board === 'hero' ? 'eager' : 'lazy'} />
-          <span class="art-label">{layer.label}</span>
+          {board === '6' && profile ? <span class="founder-cta-label">Learn More</span> : <>
+            <img src={src} width={w} height={h} alt="" loading={board === 'hero' ? 'eager' : 'lazy'} />
+            <span class="art-label">{layer.label}</span>
+          </>}
         </>
       )}
     </Tag></>;
   })}
-  {board === 'footer' && <MobileFooter whatsapp={whatsAppUrl('Hi, I came across your website and am interested in learning more about your services. Could you please share more information with me? Thank you!')} />}
+  {board === 'footer' && <MobileFooter whatsapp={whatsAppUrl(enquiryMessage)} />}
 </Container>

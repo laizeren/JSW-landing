@@ -9,3 +9,6 @@ dist/
 
 # Local video masters; the site serves the compressed files in public/videos/.
 /assets/video-source/*.mov
+
+# Local Cloudflare deployment bundles; upload manually, never commit.
+/jsw-advisory-client-preview*.zip

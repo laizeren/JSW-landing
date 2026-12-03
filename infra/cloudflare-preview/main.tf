@@ -20,6 +20,7 @@ resource "cloudflare_pages_project" "client_preview" {
   account_id        = var.cloudflare_account_id
   name              = "jsw-advisory-client-preview"
   production_branch = "main"
+
 }
 
 output "preview_url" {

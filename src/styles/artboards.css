@@ -35,6 +35,23 @@
 }
 .art-image-trigger[data-gallery] { background-position: center; background-size: cover; background-repeat: no-repeat; }
 .art-layer .art-image-trigger img { height: 100%; }
+.board-6 .art-image-trigger img { object-position: center top; }
+.desktop-recognition-title {
+  position: absolute;
+  left: 29%;
+  top: 74.9%;
+  display: flex;
+  align-items: center;
+  width: 63%;
+  height: 7.5%;
+  padding-left: 2%;
+  box-sizing: border-box;
+  background: #f3ede2;
+  color: #94713a;
+  font: 700 1.08vw/1.2 var(--sans);
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
 /* Macso's cutout has transparent space below the portrait. */
 .board-7 .art-person-2 .art-image-trigger img { object-position: center top; }
 .art-image-trigger:focus-visible { outline: 2px solid #956f33; outline-offset: 4px; }
@@ -55,13 +72,36 @@
 .art-layer:is(a,button) { cursor: pointer; }
 .art-layer:is(a,button):hover img, .design-header a:hover img { filter: brightness(1.15); }
 .art-layer:is(a,button):focus-visible, .design-header a:focus-visible { outline: 2px solid #d5ad61; outline-offset: 4px; }
+.board-6 .founder-profile-trigger {
+  display: grid;
+  place-items: center;
+  border: 1px solid #a0783e;
+  color: #a0783e;
+  background: #f1ece4;
+}
+.board-6 .founder-cta-label {
+  font: 400 .65vw/1 var(--sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.board-6 .founder-profile-trigger:hover { background: #a0783e; color: #fff; }
 .art-layer:is(a,button)::after, .design-header nav a::after { content: ''; position: absolute; inset: -5px; min-height: 24px; }
 .design-header { height: 6.09375vw; padding: 0; background: #202020; }
 .design-header .main-navigation, .design-header .main-navigation.is-open { display: contents; }
 .design-header .menu-toggle { display: none; }
 .design-board[id] { scroll-margin-top: 0; }
 
+/* Warm the light artboards to the gallery reference cream. */
+@media (min-width: 761px) {
+  .design-board:is(.board-2, .board-4, .board-6, .board-7, .board-8, .board-careers) {
+    background-image: linear-gradient(#fff0d71f, #fff0d71f), var(--board-art);
+    background-color: #f3ecdf;
+  }
+}
+
 @media (max-width: 760px) {
+  .desktop-recognition-title { display: none; }
   .design-header { height: 68px; padding: 0 6%; }
   .design-header .brand { position: static; width: 65px; height: auto; }
   .design-header .menu-toggle { display: grid; margin-left: auto; }
@@ -112,11 +152,13 @@
   .board-hero :is(.art-facebook, .art-instagram) { grid-area: social; width: 40px; justify-self: center; }
   .board-hero .art-facebook { margin-right: 52px; }
   .board-hero .art-instagram { margin-left: 52px; }
-  .board-3, .board-5, .board-careers, .board-footer { background: #050505; color: #d3bda3; }
+  .board-3, .board-5, .board-contact, .board-footer { background: #050505; color: #d3bda3; }
   .board-3 article { padding: 20px 0 0; border-top: 1px solid #7a6035; }
   .board-3 .art-note { font-size: 12px; }
   .board-4 article, .board-6 article, .board-7 article { align-self: center; }
   .board-6 > button, .board-7 > button { align-self: center; margin: -15px 0 18px; padding: 7px 0; }
+  .board-6 .founder-profile-trigger { width: 78px; min-height: 23px; margin: -12px 0 18px; padding: 0 6px; }
+  .board-6 .founder-cta-label { font-size: 8px; }
   .board-5 .art-personal { margin-top: 32px; }
   .board-8 figure { width: 100%; }
   .board-partners { background: #ccc; padding-block: 24px; }
@@ -209,7 +251,49 @@
 @media (max-width: 760px) {
   .board-8 .gallery-preview-steps { left: 0 !important; width: 100% !important; top: 50% !important; }
 }
-.partner-preview-logos img { max-height: 80px; object-fit: contain; }
+.partner-preview-logos img { max-height: 80px; object-fit: contain; filter: brightness(0); }
+@media (min-width: 761px) {
+  .board-footer .art-address > img { display: none; }
+  .board-footer .art-address .art-label {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding-left: 1.8vw;
+    color: #c9b495;
+    font: 400 .62vw/1.2 var(--sans);
+    background: url('../images/artboards/footer-location-icon.svg') left top / 1vw auto no-repeat;
+  }
+}
+@media (min-width: 761px) {
+  .partner-preview {
+    position: relative;
+    min-height: 8.8vw;
+    padding: 0;
+    background: #cecece;
+  }
+  .partner-preview h2 {
+    position: absolute;
+    left: 6.5%;
+    top: 16%;
+    font-size: .67vw;
+  }
+  .partner-preview-logos {
+    position: absolute;
+    left: 16%;
+    top: 24%;
+    width: 78%;
+    padding: 0;
+  }
+  .partner-preview-logos img {
+    width: 6vw;
+    max-height: none;
+    filter: brightness(0);
+  }
+}
 
 .design-header nav a:is(:active, [aria-current="location"]) { color: #d5ad61; }
 @media (min-width: 761px) {

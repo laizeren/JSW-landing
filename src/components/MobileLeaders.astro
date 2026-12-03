@@ -1,0 +1,50 @@
+---
+import boards from '../data/artboards.json';
+import { layerPhotos, urlFor } from '../data/section-photos';
+const leaders = boards['7'].layers.filter(layer => layer.name.startsWith('person-')).map(layer => ({
+  name: layer.label.split(' — ')[0],
+  image: urlFor(layerPhotos('7', layer.name, layer.label)[0]),
+}));
+---
+<div class="mobile-leaders">
+  <p class="mobile-leaders-kicker">People Make the Difference</p>
+  <h2>Inspire People.<br /><em>Empower Leaders.</em></h2>
+  <p class="mobile-leaders-intro">Great leadership begins with people, inspiring growth, building confidence and empowering others to lead with purpose.</p>
+  <div class="mobile-leaders-choices" role="group" aria-label="Choose a leader">
+    {leaders.map((leader, index) => <button type="button" aria-label={leader.name} aria-pressed={index === 0} data-image={leader.image} data-name={leader.name}><img src={leader.image} alt="" loading="lazy" /></button>)}
+  </div>
+  <div class="mobile-leaders-stage">
+    <img class="mobile-leaders-photo" src={leaders[0].image} alt={leaders[0].name} loading="lazy" />
+    <button type="button" class="mobile-leaders-prev" aria-label="Previous leader">‹</button>
+    <button type="button" class="mobile-leaders-next" aria-label="Next leader">›</button>
+    <div class="mobile-leaders-caption"><strong>Leader of JSW ADVISORY</strong><span class="mobile-leaders-names">JASON CHIA | DEXMOND WONG | MACSO CHOW | BIONN YU</span></div>
+  </div>
+</div>
+<script>
+  const section = document.querySelector<HTMLElement>('.mobile-leaders');
+  if (section) {
+    const choices = Array.from(section.querySelectorAll<HTMLButtonElement>('.mobile-leaders-choices button'));
+    const photo = section.querySelector<HTMLImageElement>('.mobile-leaders-photo')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer: number;
+    let visible = false;
+    const schedule = () => {
+      clearTimeout(timer);
+      if (visible && !document.hidden && !reduced.matches && matchMedia('(max-width: 760px)').matches) timer = window.setTimeout(() => show(current + 1), 10_000);
+    };
+    const show = (index: number) => {
+      current = (index + choices.length) % choices.length;
+      choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+      photo.src = choices[current].dataset.image!;
+      photo.alt = choices[current].dataset.name!;
+      if (!reduced.matches) photo.animate([{opacity: 0, transform: 'translateX(12px)'}, {opacity: 1, transform: 'translateX(0)'}], {duration: 350, easing: 'ease-out'});
+      schedule();
+    };
+    choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    section.querySelector('.mobile-leaders-prev')?.addEventListener('click', () => show(current - 1));
+    section.querySelector('.mobile-leaders-next')?.addEventListener('click', () => show(current + 1));
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(section);
+    document.addEventListener('visibilitychange', schedule);
+  }
+</script>
