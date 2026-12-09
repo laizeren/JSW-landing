@@ -21,7 +21,9 @@ test('new public uploads are discovered after cache expiry; media is allowlisted
     : new Response(page([row('first','first.jpg'), ...(uploaded ? [row('new','new.jpg')] : [])]));
   const get = path => worker.fetch(new Request(`https://site/api/drive/${path}`), {}, {});
   try {
-    assert.equal((await (await get('events')).json()).length,1);
+    const listing = await get('events');
+    assert.equal(listing.headers.get('Access-Control-Allow-Origin'), '*');
+    assert.equal((await listing.json()).length,1);
     uploaded = true; now += 61000;
     assert.equal((await (await get('events')).json()).length,2);
     assert.equal((await get('unknown')).status,404);

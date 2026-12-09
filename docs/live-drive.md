@@ -10,6 +10,12 @@ After that initial deployment, uploads to the linked Events and Testimonials fol
 
 ## Upload conventions
 
+The custom domain on GitHub Pages reads live media from the existing
+`https://jsw-advisory-client-preview.pages.dev` Worker because GitHub Pages cannot
+execute `/api/drive` handlers. Deploy the Worker with its public CORS response
+header and the updated GitHub Pages frontend together. No additional account or
+API key is needed. Local development continues to use its local endpoint.
+
 - Events and Testimonials: add JPEG, PNG, WebP, AVIF or GIF directly inside their existing folders. HEIC/HEIF images use Google’s browser-compatible thumbnail when available. Videos are not supported by this photo viewer.
 - Founders: include Joey or Shee in replacement filenames. The existing unnamed founder files are mapped by ID as fallbacks.
 - Leaders: include Jason, Dexmond, Macso or Bionn in replacement filenames.

@@ -10,12 +10,16 @@ const aliases: Record<string, string[]> = {
 };
 const match = (photos: Photo[], name: string) => photos.find(photo =>
   (aliases[name] || [name.toLowerCase()]).some(alias => photo.id === alias || photo.name.toLowerCase().includes(alias)));
+// GitHub Pages cannot execute the Drive Worker. Reuse our existing public service.
+const mediaOrigin = ['jswadvisory.co', 'www.jswadvisory.co'].includes(location.hostname)
+  ? 'https://jsw-advisory-client-preview.pages.dev' : location.origin;
 async function refresh() {
   if (document.hidden) return;
   await Promise.allSettled(['events', 'testimonials', 'founders', 'leaders', 'recognition'].map(async section => {
-    const response = await fetch(`/api/drive/${section}`);
+    const response = await fetch(`${mediaOrigin}/api/drive/${section}`);
     if (!response.ok) return; // Retain bundled photos during outages or before activation.
     const photos: Photo[] = await response.json();
+    photos.forEach(photo => { photo.src = new URL(photo.src, mediaOrigin).href; });
     if (!photos.length) return;
     document.querySelectorAll<HTMLButtonElement>(`[data-live-section="${section}"]`).forEach(trigger => {
       let selected = photos;

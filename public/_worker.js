@@ -44,7 +44,11 @@ export default {
     if (!Object.hasOwn(folders, section)) return new Response('Not found', {status: 404});
     const cache = globalThis.caches?.default;
     const cached = await cache?.match(request);
-    if (cached) return cached;
+    if (cached) {
+      const response = new Response(cached.body, cached);
+      response.headers.set('Access-Control-Allow-Origin', '*');
+      return response;
+    }
     try {
       const files = await listPhotos(section);
       let result;
@@ -60,6 +64,8 @@ export default {
       } else {
         result = Response.json(files.map(file => ({id: file.id, name: file.name, src: `/api/drive/${section}/${file.id}?v=${encodeURIComponent(file.modifiedTime)}`})), {headers: {'Cache-Control': 'public, max-age=60'}});
       }
+      // These are already-public photos; allow the GitHub Pages custom domain to read them.
+      result.headers.set('Access-Control-Allow-Origin', '*');
       if (cache) ctx.waitUntil(cache.put(request, result.clone()));
       return result;
     } catch {
