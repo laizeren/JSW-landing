@@ -5,6 +5,7 @@ const leaders = boards['7'].layers.filter(layer => layer.name.startsWith('person
   name: layer.label.split(' — ')[0],
   image: urlFor(layerPhotos('7', layer.name, layer.label)[0]),
 }));
+leaders.unshift({ name: 'Leaders of JSW', image: urlFor({ name: 'DSC07460.jpg', path: 'images/drive-new/1da-dehzu28JAzM7D-mFIKCwqbsLlumLW.jpg' }) });
 ---
 <div class="mobile-leaders">
   <p class="mobile-leaders-kicker">People Make the Difference</p>
@@ -14,10 +15,10 @@ const leaders = boards['7'].layers.filter(layer => layer.name.startsWith('person
     {leaders.map((leader, index) => <button type="button" aria-label={leader.name} aria-pressed={index === 0} data-image={leader.image} data-name={leader.name}><img src={leader.image} alt="" loading="lazy" /></button>)}
   </div>
   <div class="mobile-leaders-stage">
-    <img class="mobile-leaders-photo" src={leaders[0].image} alt={leaders[0].name} loading="lazy" />
+    <img class="mobile-leaders-photo is-group" src={leaders[0].image} alt={leaders[0].name} loading="lazy" />
     <button type="button" class="mobile-leaders-prev" aria-label="Previous leader">‹</button>
     <button type="button" class="mobile-leaders-next" aria-label="Next leader">›</button>
-    <div class="mobile-leaders-caption"><strong>Leader of JSW ADVISORY</strong><span class="mobile-leaders-names">JASON CHIA | DEXMOND WONG | MACSO CHOW | BIONN YU</span></div>
+    <div class="mobile-leaders-caption" aria-live="polite"><strong>Leaders of JSW</strong><span class="mobile-leaders-names"></span></div>
   </div>
 </div>
 <script>
@@ -38,6 +39,10 @@ const leaders = boards['7'].layers.filter(layer => layer.name.startsWith('person
       choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
       photo.src = choices[current].dataset.image!;
       photo.alt = choices[current].dataset.name!;
+      const isGroup = photo.alt === 'Leaders of JSW';
+      photo.classList.toggle('is-group', isGroup);
+      section.querySelector('.mobile-leaders-caption strong')!.textContent = isGroup ? 'Leaders of JSW' : 'Leader of JSW ADVISORY';
+      section.querySelector<HTMLElement>('.mobile-leaders-names')!.textContent = isGroup ? '' : photo.alt.toUpperCase();
       if (!reduced.matches) photo.animate([{opacity: 0, transform: 'translateX(12px)'}, {opacity: 1, transform: 'translateX(0)'}], {duration: 350, easing: 'ease-out'});
       schedule();
     };

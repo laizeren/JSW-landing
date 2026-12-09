@@ -6,6 +6,7 @@ const aliases: Record<string, string[]> = {
   'Shee Wuen': ['shee', '1xfmOsCwZuefVzwAo68pbMm4yAxG40q8w'],
   'Jason Chia': ['jason'], 'Dexmond Wong': ['dexmond'],
   'Macso Chow': ['macso'], 'Bionn Yu': ['bionn'],
+  'Leaders of JSW': ['dsc07460', '1da-dehzu28JAzM7D-mFIKCwqbsLlumLW'],
 };
 const match = (photos: Photo[], name: string) => photos.find(photo =>
   (aliases[name] || [name.toLowerCase()]).some(alias => photo.id === alias || photo.name.toLowerCase().includes(alias)));

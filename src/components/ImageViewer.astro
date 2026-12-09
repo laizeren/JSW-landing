@@ -46,6 +46,30 @@
       let visible = false;
       let request = 0;
       let transition: Animation | undefined;
+      // Retain decoded images so navigation reuses work started at page load.
+      const imageCache = new Map<string, Promise<HTMLImageElement>>();
+      function preload(src: string): Promise<HTMLImageElement> {
+        const cached = imageCache.get(src);
+        if (cached) return cached;
+        const next = new Image();
+        next.decoding = 'async';
+        next.fetchPriority = 'low';
+        next.src = src;
+        const pending = next.decode().then(() => next).catch(error => {
+          if (imageCache.get(src) === pending) imageCache.delete(src);
+          throw error;
+        });
+        imageCache.set(src, pending);
+        return pending;
+      }
+      function warmSlides() {
+        const active = new Set(slides.map(slide => slide.src));
+        for (const src of imageCache.keys()) {
+          if (!active.has(src)) imageCache.delete(src);
+        }
+        for (const slide of slides) void preload(slide.src).catch(() => {});
+      }
+      warmSlides();
 
       function schedule() {
         window.clearTimeout(timer);
@@ -60,10 +84,8 @@
         index = (index + step + slides.length) % slides.length;
         const current = ++request;
         const slide = slides[index];
-        const next = new Image();
-        next.src = slide.src;
         try {
-          await next.decode();
+          const next = await preload(slide.src);
           if (current !== request || (viewer.open && browse !== advance)) return;
           transition?.cancel();
           trigger.style.backgroundImage = `url("${image.src}")`;
@@ -106,6 +128,7 @@
         if (!incoming?.length) return;
         const previous = slides[index]?.src;
         slides = incoming;
+        warmSlides();
         index = Math.max(0, slides.findIndex(slide => slide.src === previous));
         previewControls.hidden = slides.length < 2;
         if (browse === advance) controls.hidden = slides.length < 2;
