@@ -113,6 +113,41 @@
       }
 
       browseGallery = advance;
+      if (trigger.closest('#recognition')) {
+        let start: { x: number; y: number } | undefined;
+        let suppressClickUntil = 0;
+        trigger.addEventListener('touchstart', event => {
+          suppressClickUntil = 0;
+          start = event.touches.length === 1 && matchMedia('(max-width: 760px)').matches
+            ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : undefined;
+          if (start) window.clearTimeout(timer);
+        }, { passive: true });
+        trigger.addEventListener('touchmove', event => {
+          if (event.touches.length !== 1) start = undefined;
+          if (start && Math.abs(event.touches[0].clientY - start.y) > 20 &&
+              Math.abs(event.touches[0].clientY - start.y) > Math.abs(event.touches[0].clientX - start.x)) start = undefined;
+        }, { passive: true });
+        trigger.addEventListener('touchend', event => {
+          const end = event.changedTouches[0];
+          if (start && end) {
+            const dx = end.clientX - start.x;
+            const dy = end.clientY - start.y;
+            if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              suppressClickUntil = performance.now() + 700;
+              if (slides.length > 1) void advance(dx < 0 ? 1 : -1);
+            }
+          }
+          start = undefined;
+          schedule();
+        }, { passive: true });
+        trigger.addEventListener('touchcancel', () => { start = undefined; schedule(); }, { passive: true });
+        trigger.addEventListener('click', event => {
+          if (performance.now() < suppressClickUntil) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      }
       const previewControls = controls.cloneNode(true) as HTMLElement;
       previewControls.hidden = slides.length < 2;
       previewControls.classList.add('gallery-preview-steps');

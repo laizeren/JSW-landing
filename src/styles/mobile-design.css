@@ -278,6 +278,7 @@
   .board-4 .art-card-1 { top: 55.6% !important; }
   .board-4 .art-card-2 { top: 77.9% !important; }
   .board-4 .gallery-preview-steps { left: 0 !important; width: 100% !important; top: 50% !important; padding-inline: 0; }
+  .board-4 .art-image-trigger { touch-action: pan-y pinch-zoom; }
   .board-4 .gallery-preview-steps button { width: 11%; height: 44px; }
   .board-4 .gallery-preview-steps button::before { width: 2.7vw; height: 2.7vw; }
   .board-4 .gallery-preview-steps button::after { width: .75vw; height: .75vw; border-width: 1px; }
