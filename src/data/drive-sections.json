@@ -1,88 +1,100 @@
 {
   "recognition": [
     {
-      "name": "01-record.jpg",
-      "path": "images/drive-new/1ZCIlmMpCdbVSw8WCx1scIGXvKpOPrPYl.jpg"
+      "name": "IMG_0990.HEIC",
+      "path": "images/drive-public/65ca9974f26dca5cb9e79a8512e989c85b16913320afdf5b76fe4bab339324bd.jpg"
     },
     {
-      "name": "02-team..jpg",
-      "path": "images/drive-sections/fa8e280a09b6ce6531d5d72dec1b56616b76d941a5b29b8f8ee52be59821cdae.jpg"
+      "name": "IMG_4273.JPG.jpeg",
+      "path": "images/drive-public/5b48917974efe4fc19807d71eeb6392ea37168b682628cdf245ab145643ec3ac.jpg"
     },
     {
-      "name": "03-network.jpg",
-      "path": "images/drive-sections/3d0830fdef68b323f0c34eac4b03d247c4cf42aa9f965a075e8a52eefeb25d0a.jpg"
+      "name": "IMG_1004.HEIC",
+      "path": "images/drive-public/f2c2b9fa24e3ceae08cb25b6848f8190f5836970b57edebb87c30bf7bf6307e6.jpg"
+    },
+    {
+      "name": "IMG_0083.JPG.jpeg",
+      "path": "images/drive-public/980b1512f5e1ae759115bc6236488d104224c19a99eb9699d81cd7b648fca0eb.jpg"
+    },
+    {
+      "name": "IMG_4276.JPG.jpeg",
+      "path": "images/drive-public/5d3c669f0cb8abe9909ae0ba381c48d3a1e33d8dd4832a06e97bd362844c508f.jpg"
     }
   ],
   "founders": [
     {
       "name": "JoeyLai.jpg",
-      "path": "images/drive-new/1sCMa2NM4-kYg-Oh4JGozgp0t3ZXZbeOf.jpg"
+      "path": "images/drive-public/3812aeecc9a87a470d7b950ff1f111a91d9723370d7631e0517042bd96b9d626.jpg"
     },
     {
       "name": "SheeWuen.jpg",
-      "path": "images/drive-new/1xfmOsCwZuefVzwAo68pbMm4yAxG40q8w.jpg"
+      "path": "images/drive-public/84d9e2dfab71e49b0a6e3e06c83af873e8b828282c172d1c094edd8e184c9b76.jpg"
     }
   ],
   "leaders": [
     {
-      "name": "dexmond-wong.jpg",
-      "path": "images/drive-new/1OOODcITSoBpm7lDtVgFHrQkCCDRvj1A3.jpg"
+      "name": "leaders-group.jpg",
+      "path": "images/drive-public/0cbd38cf1bbbc5ce997767155bca7089904343d0f92ee2c6fff3d4accdc79cca.jpg"
     },
     {
       "name": "macso-chow.jpg",
-      "path": "images/drive-new/1Z9W2Y2WkhBXjWWUTOeVjqoihS0L0wE9g.jpg"
+      "path": "images/drive-public/6d5df7bbd54c29aa0636c85c824aeedabefc65fefeabf77f4254b4b8a64b913f.jpg"
     },
     {
-      "name": "bionn-yu.jpg",
-      "path": "images/drive-new/155n9NJv_TC14beIfmmx4smTzuJgsdmb5.jpg"
+      "name": "dexmond-wong.jpg",
+      "path": "images/drive-public/944de3537176bd3f89e219590a7098e26563230ea38bce255cb795df96cf041a.jpg"
     },
     {
       "name": "jason-chia.jpg",
-      "path": "images/drive-new/1NXtr9SPjAcXXbuvYPU-SWIxgTm9fkgOv.jpg"
+      "path": "images/drive-public/18710c7be08c27492265d8d9907e618e8735773f6917c2dbf8887d6f0d204ad3.jpg"
+    },
+    {
+      "name": "bionn-yu.jpg",
+      "path": "images/drive-public/e521ac498dfc0f13b37c885c7fb04232c4365c4eeb0bda0c3b0a4200dcd7d17f.jpg"
     }
   ],
   "events": [
     {
       "name": "2026_07_02_20_20_14_IMG_2257.JPG",
-      "path": "images/drive-new/1twyP1w1aBVO9hgw37qlJLPLd7py21eBC.jpg"
-    },
-    {
-      "name": "2026_07_02_20_12_51_IMG_2241.JPG",
-      "path": "images/drive-new/1_W2X529VvMqboJpUwlMTYJUEFO6kxNK6.jpg"
+      "path": "images/drive-public/8389f8bc88458cb694c4a4d45ade38f475cec9349599b3246336ff73051adb3d.jpg"
     },
     {
       "name": "2026_07_02_09_44_37_IMG_9716.JPG",
-      "path": "images/drive-new/1Infz9K0hYYnI9mDHlySglUhiZmuZ41VJ.jpg"
+      "path": "images/drive-public/8f9a67e5f5c6b22cf6e4f88cdc348c31ee8eb927a712bf28533d80a957b8451e.jpg"
     },
     {
-      "name": "2026_07_02_12_29_00_IMG_2168.JPG",
-      "path": "images/drive-new/1amcIOwCChmRh1qpuIbj5078ucWwWqpih.jpg"
+      "name": "2026_07_02_20_12_51_IMG_2241.JPG",
+      "path": "images/drive-public/81db22dcf3894a054ab9b404ec5e1dca5f01d22b957491b17aa4f4b3914e4de0.jpg"
     },
     {
       "name": "2026_07_02_09_47_40_IMG_9726.JPG",
-      "path": "images/drive-new/16s3q-efgYoixC280ILGF2sR5Q9982gC7.jpg"
+      "path": "images/drive-public/84a78d3eab94663fb53aef7b07ae583bbbefa2d2732ca104c366b928532f7132.jpg"
+    },
+    {
+      "name": "2026_07_02_12_29_00_IMG_2168.JPG",
+      "path": "images/drive-public/04aff51b6d234af75a72b72223cca9900dd4840732b1ef4bc3c15c09ef6c190c.jpg"
     }
   ],
   "testimonials": [
     {
       "name": "DSC08401.jpg",
-      "path": "images/drive-new/1N1u2uyvrWi3Cxqs0Qh6CoziGdLzdl3dL.jpg"
-    },
-    {
-      "name": "DSC07615.jpg",
-      "path": "images/drive-new/1foBsh3MsQBybf-fxHhdS6Lk9nQzQRVGY.jpg"
+      "path": "images/drive-public/d4ec271566d8188b31d0dab2113e212c3869abefe89a046ab724f3dd254aa656.jpg"
     },
     {
       "name": "DSC07413.jpg",
-      "path": "images/drive-new/1V10cfhzvRWmMvYSN0i033yj6XX58YHd_.jpg"
+      "path": "images/drive-public/487f309d8d40885bec5f6960d0db1ae5d14b168cb03cd7b888933f7282b1ffb1.jpg"
+    },
+    {
+      "name": "DSC07615.jpg",
+      "path": "images/drive-public/4d6784d1f9db3ef0626bd28adecb71b48d5264278378736161130619839219c7.jpg"
     },
     {
       "name": "WhatsApp Image 2026-08-03 at 11.10.55 AM.jpeg",
-      "path": "images/drive-new/1sSgnmQByMewjQzNzFfL6kdG60znbedGm.jpg"
+      "path": "images/drive-public/5a830c91e4f47e6f7db72f35bd4a7255e6737851718b59bf1c08d5bd6e7befbb.jpg"
     },
     {
       "name": "WhatsApp Image 2026-08-03 at 11.10.56 AM.jpeg",
-      "path": "images/drive-new/1ihMvGLCqYXMBq6Wh96aVTfYaOiPiB-mJ.jpg"
+      "path": "images/drive-public/a0482a74dc41554ba0a13ec1ebdf98262ac73fbc37479bf1dc93707793ae76dd.jpg"
     }
   ],
   "partners": []

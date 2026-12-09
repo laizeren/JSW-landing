@@ -7,6 +7,7 @@ const photos: Record<keyof typeof sections, Photo[]> = sections;
 export const urlFor = (photo: Photo) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + photo.path;
 export const photoName = (photo: Photo) => photo.name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim();
 export const partners = photos.partners;
+export const leaderGroup = photos.leaders.find(photo => photo.name === 'leaders-group.jpg') || {name: 'DSC07460.jpg', path: 'images/drive-new/1da-dehzu28JAzM7D-mFIKCwqbsLlumLW.jpg'};
 
 export function layerPhotos(board: string, layer: string, label: string): Photo[] {
   if (board === '8' && layer === 'event') return photos.events;

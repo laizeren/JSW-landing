@@ -1,4 +1,4 @@
-// Cloudflare Pages advanced-mode Worker. Public Drive only: no credentials or API keys.
+// Legacy Cloudflare handler; not used by the GitHub Pages site.
 export const folders = {
   events: '1zoRDrDSVJOY6n5kRJgLC_MiCNes8td1H',
   testimonials: '1J4t9i4svMJb0MqUtdC9AX6Oo3RrNFITJ',

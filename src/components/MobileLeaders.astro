@@ -1,11 +1,11 @@
 ---
 import boards from '../data/artboards.json';
-import { layerPhotos, urlFor } from '../data/section-photos';
+import { layerPhotos, urlFor, leaderGroup } from '../data/section-photos';
 const leaders = boards['7'].layers.filter(layer => layer.name.startsWith('person-')).map(layer => ({
   name: layer.label.split(' — ')[0],
   image: urlFor(layerPhotos('7', layer.name, layer.label)[0]),
 }));
-leaders.unshift({ name: 'Leaders of JSW', image: urlFor({ name: 'DSC07460.jpg', path: 'images/drive-new/1da-dehzu28JAzM7D-mFIKCwqbsLlumLW.jpg' }) });
+leaders.unshift({ name: 'Leaders of JSW', image: urlFor(leaderGroup) });
 ---
 <div class="mobile-leaders">
   <p class="mobile-leaders-kicker">People Make the Difference</p>
